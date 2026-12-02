@@ -46,7 +46,15 @@ and verifies the two meal and four new films against the matching cards and
 captions. It also checks optional playback of new narration. These are touch
 and viewport browser tests. Testing on a physical phone remains useful.
 
-Publication details follow after HTTPS verification.
+Published on 2026-12-02 at https://patrickjendritza.com/phonics-lab/?v=17.0.0 .
+Source commit 10af9cee80ee31a9af5e9dc186db4498c6dd6fd4 on main and
+expand-story-vocabulary. Deployment commit 1e028a1955d3e2a667bc6a64af7e8fbd392f52ed.
+Ran a clean build and `python3 scripts/publish.py --checkout
+/workspace/kalulu-browser-build/publish-v17`. GitHub Pages queued the deployment
+before the public build metadata switched to v17. `python3 scripts/verify_live.py`
+then confirmed all 712 HTTPS files and 13,716,406 bytes match the tested build.
+Evidence: docs/verification/2026-10-18/live.json. This documentation commit
+does not require another deployment.
 
 ---
 
