@@ -1,8 +1,8 @@
 {
   "status": "passed",
-  "timeUTC": "2026-11-25T07:35:16.324863+00:00",
+  "timeUTC": "2026-12-02T18:28:31.656618+00:00",
   "base": "https://patrickjendritza.com/phonics-lab/",
-  "sourceCommit": "100e50d5a60ab6899d0bc26ba2de847ebd1959d4",
+  "sourceCommit": "936068d25c41af2a2edead2147d9612519e853ef",
   "files": [
     {
       "file": ".nojekyll",
@@ -13,7 +13,7 @@
     {
       "file": "BUILD_INFO.json",
       "status": 200,
-      "sha256": "6ca1f66c4e38ebbb930f63fc0208cad1c37c79a94e1ee59f97a1aa0a27ec6e98",
+      "sha256": "cd37b6fd761a5ac3fa80cdaef4713602746df4a3da8f6dd36a85cfe440c8e5ae",
       "bytes": 379
     },
     {
@@ -25,13 +25,13 @@
     {
       "file": "SHA256SUMS",
       "status": 200,
-      "sha256": "428f245d50a01e2d4915633f2da786513ac144673e593d8d17ba9421bdb74ed3",
+      "sha256": "ba29ef1a5a9c08e795e7d572454101119ed80b337d62bfca4aec9cfb25680932",
       "bytes": 66780
     },
     {
       "file": "about.html",
       "status": 200,
-      "sha256": "e722eb5a8d8822c0adb576eb68a8a47a5fc9632628c114e126c3449793525bc8",
+      "sha256": "4dfc4ad94e04ab75ce7005b7ba847def6b0c313692db83468ff766dc9a36f163",
       "bytes": 18317
     },
     {
@@ -3985,7 +3985,7 @@
     {
       "file": "audio-review.html",
       "status": 200,
-      "sha256": "e7b6b827662bd94239cf8effc150bb5900ec3239e3b5580cbfc3ba3de86e24dd",
+      "sha256": "77de28ff73313071590ca22a35b1143217a19b517dda0ed57e48257956807ad6",
       "bytes": 1936
     },
     {
@@ -3997,20 +3997,20 @@
     {
       "file": "data.mjs",
       "status": 200,
-      "sha256": "7621a71271f566e049c36e5948c86cc23ff90627882b2cc8eb5b76641fd1ac03",
+      "sha256": "b1f4bfaad79023b98d82281b1c98d154fb0aa96c8180e5cfd104d6327d5f8bb0",
       "bytes": 8017
     },
     {
       "file": "film-data.mjs",
       "status": 200,
-      "sha256": "9fe744adc622ca862a1088ec2bcb3832779ccb76dc83ea11ce5d3e85e7f5075d",
+      "sha256": "c9ea026b28376e2cba828702e68f2764a2a7149408310f08f97ef3a3c7b557d7",
       "bytes": 979
     },
     {
       "file": "film-scenes.mjs",
       "status": 200,
-      "sha256": "765bf1f6fdb82195b271170fa48f936ba0c07c5955d82fa3f1c468055f531d93",
-      "bytes": 3208
+      "sha256": "ae97dc64dd139c5f4b0505935f64ee843cefbd731e4198450a932993dd83e7e7",
+      "bytes": 4264
     },
     {
       "file": "fonts/OFL.txt",
@@ -4105,13 +4105,13 @@
     {
       "file": "index.html",
       "status": 200,
-      "sha256": "53e62448d4ee44c07984b91e15c989ae5047ba762922baffcef58cfd3fb417c5",
+      "sha256": "1d79ca49ef6b5f68c8a73edde729c3385e60091b24d7fe2f73c8eb68d26f91a1",
       "bytes": 1127
     },
     {
       "file": "learning.mjs",
       "status": 200,
-      "sha256": "9aeb7be7ac7b3f633ce86d0420d408668f59cd830c56fc91c31b5e7d1cc05894",
+      "sha256": "4270f96fd8e0e498c036cf4bbe9c9b964af0e060b9e0efc81852c2a43db1475e",
       "bytes": 33177
     },
     {
@@ -4123,7 +4123,7 @@
     {
       "file": "main.mjs",
       "status": 200,
-      "sha256": "6bcb6217e6702451414ac2e84b4dc8c6fc298e6bfe9de610fd3d54300342558e",
+      "sha256": "d497f4bd94b60a24c2989b9586173dfe18c69be27de4c1b64e087fde1628075f",
       "bytes": 34714
     },
     {
@@ -4135,31 +4135,31 @@
     {
       "file": "picture-sprites.mjs",
       "status": 200,
-      "sha256": "d753510675df45870ef3d44033dddc1cf0e1409c97be9565be005bd15ec087e7",
+      "sha256": "8ba3937a75fb3f047f03789b56cdc42e820f47da3532b9eccb7b0f1b298a890f",
       "bytes": 866
     },
     {
       "file": "pictures.mjs",
       "status": 200,
-      "sha256": "45d8bac20cbc7e5dd9851b1b24a359b78e7909499d42e905658db347d6e5206e",
+      "sha256": "2ff543ef5b8c77dc25323297c4e12256cb0b92d6e2176d60c70c35b739c1a635",
       "bytes": 2912
     },
     {
       "file": "reading-data.mjs",
       "status": 200,
-      "sha256": "a48250ff6603404e005565fe777c42b71ed79de38c5ad5f87b0294f16afb2a47",
+      "sha256": "f93ea0932bddde5a6e7436ebfc5d84f433e1671665316a5ff802e9973198b773",
       "bytes": 6606
     },
     {
       "file": "reading-path-view.mjs",
       "status": 200,
-      "sha256": "a808178a6f3b8b4c2fa6ba8b828e43b45cdf6aea3facec1df09e8418b4259c55",
+      "sha256": "27fd5658ff1693726baaadc682f033244617ad2288a64ad96fea10226484195d",
       "bytes": 3287
     },
     {
       "file": "reading-path.mjs",
       "status": 200,
-      "sha256": "e1cf8b3bb91916ccc143891d428c0e35f3338bc39ffc9caff377d4127db07ca9",
+      "sha256": "3309b5fb1bef7a402c0be32fc6edb1e84224c006a9f6cb8a886117b19bd696fb",
       "bytes": 11074
     },
     {
@@ -4171,7 +4171,7 @@
     {
       "file": "spacing.mjs",
       "status": 200,
-      "sha256": "7dc37a2dd163ececa6aa127e9317b82d7a512db1a0b3a25674aed5f263433213",
+      "sha256": "fa21ac0464f5d7c5f67b0830769184393f93c466f9d818ba905355f74c12dfe7",
       "bytes": 6588
     },
     {
@@ -4189,13 +4189,13 @@
     {
       "file": "story-film.mjs",
       "status": 200,
-      "sha256": "86a49af2f07230981aaab257f0ae330b00d19f32115c0f9931be0e10392a58ec",
+      "sha256": "e0cc2512f272614bf8a67bcfc91db6a63bcd412aa36cf44a123d4588f1343f97",
       "bytes": 2736
     },
     {
       "file": "story-view.mjs",
       "status": 200,
-      "sha256": "a3ec77a0bdc00cb7cfc6636167a6125f425a5ee94e27bfa8d869a171ef9333c5",
+      "sha256": "fc85fb72720f38475fd89e535c4c2beefe1dc65c3b7629e96a236459a13aae4f",
       "bytes": 2422
     },
     {
@@ -4219,22 +4219,22 @@
     {
       "file": "word-inventory.mjs",
       "status": 200,
-      "sha256": "97d029dfa93ec1720d193bdedcd7e484517661a0aaa3ad9979538d179bd755ed",
+      "sha256": "ef6d5de3b21edebbcfbd01933cf176d16adeb7744bb940953b71ea729be49f66",
       "bytes": 1494
     },
     {
       "file": "word-list.mjs",
       "status": 200,
-      "sha256": "d0d00bf840a2a84afc8d9b3fe628cee0539667fe965a6170042b3f03e0bb872a",
+      "sha256": "8a9a37390da017eb509418fa8c7b0044703fa2fbcdcb71f6dcbf3c4e1db65812",
       "bytes": 1179
     },
     {
       "file": "words.html",
       "status": 200,
-      "sha256": "7eb0cf55ac701caaf41344d7be90d1b379bb891136f8de66c2dcba6e934cb7db",
+      "sha256": "19fc641895ee1c95f80f4aa079f763fb932f67f3eb43efca2c6642991067e542",
       "bytes": 1352
     }
   ],
-  "totalBytes": 13188607,
+  "totalBytes": 13189663,
   "meaning": "All deployed bytes match the locally browser-tested build over certificate-verified HTTPS. Not a real-phone playability test."
 }

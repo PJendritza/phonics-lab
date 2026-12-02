@@ -25,7 +25,17 @@ Command: `node tests/<suite>.cjs` for each suite in
 docs/verification/v16-frog-browser-matrix.json. The matrix is bound to the
 tested app hash. Phone-size layout was verified in Chromium.
 
-Publication details follow after HTTPS verification.
+Published on 2026-12-02 at https://patrickjendritza.com/phonics-lab/?v=16.0.1 .
+Source commit 936068d25c41af2a2edead2147d9612519e853ef on main and fix-frog-story.
+Deployment commit 565704747772ea2f3007f31021c5d12ce6cd95bc on gh-pages.
+Ran a clean build and `python3 scripts/publish.py --checkout
+/workspace/kalulu-browser-build/publish-v16-frog`. Confirmed the live build
+metadata, then ran `python3 scripts/verify_live.py`. The first full request
+batch included a transient 503. Repeating verification with bounded retries
+confirmed all 705 HTTPS files and 13,189,663 bytes match the tested build.
+Evidence: docs/verification/2026-10-18/live.json. The next practical check is
+to open Level 36 on the phone and try ordering all three frog cards. This
+documentation-only commit does not change the deployed app.
 
 ---
 
