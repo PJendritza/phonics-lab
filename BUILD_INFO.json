@@ -1,8 +1,8 @@
 {
-  "version": "16.0.2",
-  "sourceCommit": "adaca5c1018ec6735013fefb860dc78f7fe0043f",
+  "version": "17.0.0",
+  "sourceCommit": "10af9cee80ee31a9af5e9dc186db4498c6dd6fd4",
   "sourceDirty": false,
-  "assetVersion": "67172ce6deb8",
+  "assetVersion": "f55cfffa242e",
   "stack": "HTML / CSS / ES modules",
   "audioPolicy": "Human complete sounds, syllables and words. Piper only for full instructions/sentence help. Independent reading never autoplays its answer. No pronunciation approval claimed."
 }

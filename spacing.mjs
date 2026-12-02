@@ -1,4 +1,4 @@
-import {ITEMS} from './data.mjs?v=67172ce6deb8';
+import {ITEMS} from './data.mjs?v=f55cfffa242e';
 // Transparent practice scheduling, not a clinical or validated learning model.
 // Wall-clock dates never influence score/speed. Turns space retrievals now;
 // dates offer deliberate review later without moving the forward cursor back.

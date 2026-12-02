@@ -1,5 +1,5 @@
-import{STAGES,ITEMS,CONTEXTS}from'./data.mjs?v=67172ce6deb8';import{NOUNS}from'./mixed-reading.mjs?v=67172ce6deb8';
-import{STORY_NOUNS}from'./stories.mjs?v=67172ce6deb8';
+import{STAGES,ITEMS,CONTEXTS}from'./data.mjs?v=f55cfffa242e';import{NOUNS}from'./mixed-reading.mjs?v=f55cfffa242e';
+import{STORY_NOUNS}from'./stories.mjs?v=f55cfffa242e';
 export function wordInventory(){
  const rows=new Map(),shortWords=new Set(['am','im','um','an','in','man','nun','mal','da','du']);
  const nouns=new Map(Object.values({...NOUNS,...STORY_NOUNS}).flatMap(n=>[[n.text.toLocaleLowerCase('de'),n],[n.plural.toLocaleLowerCase('de'),n]]));

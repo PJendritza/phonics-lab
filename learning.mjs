@@ -1,9 +1,9 @@
-import {sceneDimensions,equivalentScene} from './mixed-reading.mjs?v=67172ce6deb8';
-import {STAGES,ITEMS,CONTEXTS,BUILD_UNITS,AVATARS,CURRICULUM_VERSION,stageById,skillKey,lettersFor,levelGoal} from './data.mjs?v=67172ce6deb8';
-import {freshSpacing,selectTarget,recordPractice,practiceGoal,dueReviews,validateSpacing} from './spacing.mjs?v=67172ce6deb8';
-import {challengeTier,closeChoices,validForms} from './word-choices.mjs?v=67172ce6deb8';
-import {newStoryRound,storyCorrect,fullStoryOrder,editStoryRound,dropStoryRound,resetStoryRound,validateStoryRound} from './stories.mjs?v=67172ce6deb8';
-import {stepsFor,stepById,currentStep,allStepsComplete,freshReadingPath,recordReadingEvidence,finishStep,embeddedReview,validateReadingPath,migrateReadingPath,tokens} from './reading-path.mjs?v=67172ce6deb8';
+import {sceneDimensions,equivalentScene} from './mixed-reading.mjs?v=f55cfffa242e';
+import {STAGES,ITEMS,CONTEXTS,BUILD_UNITS,AVATARS,CURRICULUM_VERSION,stageById,skillKey,lettersFor,levelGoal} from './data.mjs?v=f55cfffa242e';
+import {freshSpacing,selectTarget,recordPractice,practiceGoal,dueReviews,validateSpacing} from './spacing.mjs?v=f55cfffa242e';
+import {challengeTier,closeChoices,validForms} from './word-choices.mjs?v=f55cfffa242e';
+import {newStoryRound,storyCorrect,fullStoryOrder,editStoryRound,dropStoryRound,resetStoryRound,validateStoryRound} from './stories.mjs?v=f55cfffa242e';
+import {stepsFor,stepById,currentStep,allStepsComplete,freshReadingPath,recordReadingEvidence,finishStep,embeddedReview,validateReadingPath,migrateReadingPath,tokens} from './reading-path.mjs?v=f55cfffa242e';
 export const duePractice=(progress,now=Date.now())=>dueReviews(progress,STAGES,now);
 export const STORAGE_KEY='kalulu-de:learners:v3',LEGACY_KEY='kalulu-de:calm:v2';
 const plain=v=>v&&typeof v==='object'&&!Array.isArray(v);
@@ -360,7 +360,7 @@ export function validateProgress(p){
   if(result.continuation==='complete')result.continuation='story_order';
   for(const session of [result.pending,...Object.values(result.paused)])if(session?.returnTo==='complete')session.returnTo='story_order';
  }
- if((p.curriculumVersion??6)<15){
+ if((p.curriculumVersion??6)<16){
   // Keep the historical completion award; new targets still need their own
   // independent evidence before the current story course is mastered.
   if(result.continuation==='complete')result.continuation='story_order';

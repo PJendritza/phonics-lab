@@ -1,9 +1,7 @@
-import {sprite} from './picture-sprites.mjs?v=67172ce6deb8';
-import {FILM_FRAMES} from './film-data.mjs?v=67172ce6deb8';
-const clamp=v=>Math.max(0,Math.min(1,v));
-const smooth=v=>{v=clamp(v);return v*v*(3-2*v);};
-const lerp=(a,b,t)=>a+(b-a)*t;
-const part=(id,art,w,h,x,y,opacity=1,angle=0)=>({id,art,w,h,x,y,opacity,angle});
+import {sprite} from './picture-sprites.mjs?v=f55cfffa242e';
+import {FILM_FRAMES} from './film-data.mjs?v=f55cfffa242e';
+import {clamp,smooth,lerp,part} from './film-motion.mjs?v=f55cfffa242e';
+import {extendedStoryState,STORY_PROPS} from './story-scenes.mjs?v=f55cfffa242e';
 export function filmState(kind,time){
  const t=clamp(time),a=clamp(t*3),b=clamp(t*3-1),c=clamp(t*3-2);
  if(kind==='dog'){
@@ -14,6 +12,8 @@ export function filmState(kind,time){
  }
  if(kind==='frog')return frogState(t);
  if(kind==='cat')return catState(t);
+ const extended=extendedStoryState(kind,t);
+ if(extended)return extended;
  throw Error('Unknown animated story.');
 }
 function frogState(t){
@@ -72,17 +72,19 @@ function catState(t){
  return [marks,box];
 }
 function partArt(p){
+ if(p.shape)return STORY_PROPS[p.shape];
  if(p.id==='roll-lines')return '<path d="M7 3h23M1 12h26M10 21h20" fill="none" stroke="#925135" stroke-width="3.2" stroke-linecap="round"/>';
  if(p.id==='tip-lines')return '<path d="M3 19Q15 16 22 5M12 25Q24 22 30 12" fill="none" stroke="#925135" stroke-width="3.2" stroke-linecap="round"/>';
  return sprite(p.art,0,0,p.w,p.h);
 }
-const transform=p=>`translate(${p.x.toFixed(2)} ${p.y.toFixed(2)}) rotate(${p.angle.toFixed(2)} ${p.pivot?.x??p.w/2} ${p.pivot?.y??p.h})`;
+const transform=p=>`translate(${p.x.toFixed(2)} ${p.y.toFixed(2)}) rotate(${p.angle.toFixed(2)} ${p.pivot?.x??p.w/2} ${p.pivot?.y??p.h})${p.scaleX===undefined?'':` scale(${p.scaleX.toFixed(3)} 1)`}`;
 function filmPart(p){
  const art=partArt(p);
  const layer=p.clip
   ?`<svg width="${p.w}" height="${p.h}" viewBox="0 0 ${p.w} ${p.h}" style="clip-path:${p.clip} view-box">${art}</svg>`
   :art;
- return `<g data-film-part="${p.id}" transform="${transform(p)}" opacity="${p.opacity.toFixed(3)}">${layer}${p.children?.map(filmPart).join('')??''}</g>`;
+ const blend=p.blend?' style="mix-blend-mode:multiply"':'';
+ return `<g data-film-part="${p.id}" transform="${transform(p)}" opacity="${p.opacity.toFixed(3)}"${blend}>${layer}${p.children?.map(filmPart).join('')??''}</g>`;
 }
 export function filmMarkup(kind,time=0){
  return `<svg class="story-film-scene" viewBox="0 0 240 160" aria-hidden="true" focusable="false" data-film="${kind}"><ellipse cx="121" cy="146" rx="110" ry="8" fill="#e5ebdd"/>${filmState(kind,time).map(filmPart).join('')}</svg>`;

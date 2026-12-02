@@ -1,7 +1,28 @@
 // Three connected events, one protagonist, and unambiguous existing pictures.
 // Some stories deliberately share the same cards in a different textual order.
-export const STORY_VOCABULARY=['es','er','sie','dann','danach','findet','trägt','ihn','zum','hüpft','den','rollt','los','landet','gras','springt','kippt','schaut','heraus'];
-export const STORY_NOUNS={gras:{text:'Gras',definite:'das',plural:'Gras'}};
+export const STORY_VOCABULARY=[
+ 'es','er','sie','dann','danach','findet','trägt','ihn','zum','hüpft','den','rollt','los','landet',
+ 'gras','springt','kippt','schaut','heraus','vogel','sammelt','zweige','baut','nest','liegt','ei',
+ 'schlüssel','öffnet','tür','hinter','käse','igel','sieht','wurm','kriecht','blatt','schnuppert',
+ 'mädchen','setzt','mütze','wind','weht','weg','einer','pfütze',
+];
+export const STORY_NOUNS={
+ gras:{text:'Gras',definite:'das',plural:'Gras'},
+ vogel:{text:'Vogel',definite:'der',plural:'Vögel'},
+ zweig:{text:'Zweig',definite:'der',plural:'Zweige'},
+ nest:{text:'Nest',definite:'das',plural:'Nester'},
+ ei:{text:'Ei',definite:'das',plural:'Eier'},
+ schlüssel:{text:'Schlüssel',definite:'der',plural:'Schlüssel'},
+ tür:{text:'Tür',definite:'die',plural:'Türen'},
+ käse:{text:'Käse',definite:'der',plural:'Käse'},
+ igel:{text:'Igel',definite:'der',plural:'Igel'},
+ wurm:{text:'Wurm',definite:'der',plural:'Würmer'},
+ blatt:{text:'Blatt',definite:'das',plural:'Blätter'},
+ mädchen:{text:'Mädchen',definite:'das',plural:'Mädchen'},
+ mütze:{text:'Mütze',definite:'die',plural:'Mützen'},
+ wind:{text:'Wind',definite:'der',plural:'Winde'},
+ pfütze:{text:'Pfütze',definite:'die',plural:'Pfützen'},
+};
 const story=(id,title,sentences,frames)=>[id,{kind:'story',text:sentences.join(' '),sentences,title,frames,audio:id}];
 export const STORIES=Object.fromEntries([
  story('story_dog_hat','Der Hund und der Hut',[
@@ -13,6 +34,18 @@ export const STORIES=Object.fromEntries([
  story('story_cat_box','Die Katze und die Kiste',[
   'Die Katze springt in die Kiste.','Die Kiste kippt um.','Dann schaut die Katze heraus.',
  ],['film_cat_jump','film_cat_tip','film_cat_peek']),
+ story('story_bird_nest','Ein Ei im Nest',[
+  'Der Vogel sammelt Zweige.','Er baut ein Nest.','Im Nest liegt ein Ei.',
+ ],['film_bird_twigs','film_bird_nest','film_bird_egg']),
+ story('story_mouse_key','Die Maus und der Schlüssel',[
+  'Die Maus findet einen Schlüssel.','Sie öffnet die Tür.','Hinter der Tür liegt Käse.',
+ ],['film_mouse_key','film_mouse_door','film_mouse_cheese']),
+ story('story_hedgehog_worm','Der Igel und der Wurm',[
+  'Der Igel sieht einen Wurm.','Der Wurm kriecht unter ein Blatt.','Der Igel schnuppert am Blatt.',
+ ],['film_hedgehog_worm','film_hedgehog_leaf','film_hedgehog_sniff']),
+ story('story_girl_hat','Die Mütze und der Wind',[
+  'Das Mädchen setzt eine Mütze auf.','Der Wind weht sie weg.','Die Mütze landet in einer Pfütze.',
+ ],['film_girl_hat','film_girl_wind','film_girl_puddle']),
  story('story_book_bed','Das Buch am Abend',[
   'Das Kind hat ein Buch.','Es liest das Buch.','Dann schläft es.',
  ],['daily_35_kind_hat_buch','daily_35_kind_liest_buch','daily_34_kind_schlaeft']),
@@ -38,7 +71,11 @@ export const STORIES=Object.fromEntries([
   'Der Hund ist am Haus.','Dann ist er im Bus.','Nun schläft er.',
  ],['mix34_hund_am_haus','mix34_hund_im_bus','mix34_action_hund_schlaeft']),
 ]);
-for(const [id,film]of [['story_dog_hat','dog'],['story_frog_ball','frog'],['story_cat_box','cat']])STORIES[id].film=film;
+for(const [id,film]of Object.entries({
+ story_dog_hat:'dog',story_frog_ball:'frog',story_cat_box:'cat',
+ story_bird_nest:'bird',story_mouse_key:'mouse',story_hedgehog_worm:'hedgehog',story_girl_hat:'girl',
+ story_breakfast_book:'breakfast',story_book_snack:'snack',
+}))STORIES[id].film=film;
 
 export function newStoryRound(target,rng=Math.random){
  const frames=STORIES[target].frames,choices=[...frames];

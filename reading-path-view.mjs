@@ -1,4 +1,4 @@
-import {stepsFor, currentStep, stepStats} from './reading-path.mjs?v=67172ce6deb8';
+import {stepsFor, currentStep, stepStats} from './reading-path.mjs?v=f55cfffa242e';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function etappeMap(p, stage, enabled) {
   const steps = stepsFor(stage);
