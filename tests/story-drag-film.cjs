@@ -48,9 +48,45 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  const solved=(await state()).pending;await page.locator('#back').click();assert.equal(await page.locator('.story-drag-ghost').count(),0);await page.reload();await page.locator('#play').click();await page.locator('#film-next').waitFor();assert.deepEqual((await state()).pending,solved);assert.equal((await state()).seeds,1);
  await page.emulateMedia({reducedMotion:'reduce'});await page.locator('.film-stills').waitFor();assert.equal(await page.locator('.film-stills figure').count(),3);assert.equal(await page.locator('#film-pause').count(),0);assert.equal(await page.locator('#film-replay').count(),0);await page.locator('#film-next').click();await ready();assert.equal((await state()).pending.index,1);assert.equal((await state()).seeds,1);await page.emulateMedia({reducedMotion:'no-preference'});
  checks.push('Only a correct whole story starts a real moving 2D scene. Pause, actual timed end, replay, opt-in narration, skip/continue and solved resume preserve a single reward. A live reduced-motion preference change stops animation and shows three stills.');
- for(const target of ['story_frog_ball','story_cat_box']){
-  await restore(fixture(target));await solve();await page.waitForFunction(()=>Number(document.querySelector('.story-film').dataset.progress)>.08);assert.equal(await page.locator('.story-film-scene').getAttribute('data-film'),S.STORIES[target].film);await page.locator('#film-pause').click();await page.screenshot({path:`/workspace/kalulu-browser-build/v15-${target}-movie.png`,fullPage:true});await page.locator('#film-next').click();await ready();
+ await restore(fixture('story_frog_ball'));
+ const card=frame=>page.locator(`[data-story-frame="film_frog_${frame}"]`);
+ const opacity=(element,id)=>element.locator(`[data-film-part="${id}"]`).getAttribute('opacity');
+ assert.equal(await opacity(card('ball'),'frog-jump'),'1.000');
+ assert.equal(await opacity(card('roll'),'roll-lines'),'1.000');
+ assert.equal(await opacity(card('grass'),'frog-sit'),'1.000');
+ await page.screenshot({path:'/workspace/kalulu-browser-build/v16-frog-cards.png',fullPage:true});
+ // Observe the rendered movie through all three captions, including the descent.
+ await page.evaluate(()=>{
+  window.frogFrames=[];
+  const observer=new MutationObserver(()=>{
+   const film=document.querySelector('.film-screen [data-film="frog"]');
+   if(!film)return;
+   const frog=film.querySelector('[data-film-part="frog-sit"]');
+   const jump=film.querySelector('[data-film-part="frog-jump"]');
+   const ball=film.querySelector('[data-film-part="ball"]');
+   const position=node=>node.transform.baseVal.getItem(0).matrix.e;
+   window.frogFrames.push({t:Number(film.dataset.time),frog:position(frog),jump:position(jump),ball:position(ball),
+    caption:document.querySelector('.film-caption').textContent});
+  });
+  observer.observe(document.querySelector('#app'),{attributes:true,subtree:true,attributeFilter:['data-time']});
+ });
+ await solve();
+ await page.waitForFunction(()=>document.querySelector('.story-film').dataset.playing==='false',null,{timeout:12000});
+ const frames=await page.evaluate(()=>window.frogFrames);
+ assert.ok(frames.length>45);
+ assert.deepEqual([...new Set(frames.map(f=>f.caption))],S.STORIES.story_frog_ball.sentences);
+ for(let i=1;i<frames.length;i++){
+  const prev=frames[i-1],frame=frames[i];
+  assert.ok(frame.frog>=prev.frog&&frame.jump>=prev.jump&&frame.ball>=prev.ball,JSON.stringify({prev,frame}));
  }
+ assert.ok(frames.at(-1).ball>240);
+ await page.screenshot({path:'/workspace/kalulu-browser-build/v16-frog-landing.png',fullPage:true});
+ await page.locator('#film-next').click();await ready();
+ checks.push('Frog cards separately depict the leap, rolling ball and landing. The complete rendered movie moves both frog poses and the ball right through all three captions.');
+ await restore(fixture('story_cat_box'));await solve();
+ await page.waitForFunction(()=>Number(document.querySelector('.story-film').dataset.progress)>.08);
+ assert.equal(await page.locator('.story-film-scene').getAttribute('data-film'),'cat');
+ await page.locator('#film-pause').click();await page.locator('#film-next').click();await ready();
  for(const viewport of [{width:320,height:568},{width:390,height:844},{width:768,height:1024}]){
   await page.setViewportSize(viewport);await restore(fixture('story_cat_box'));assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   r=(await state()).pending.round;await touchDrag(page.locator(`[data-story-frame="${r.choices[0]}"]`),slot(2));assert.equal((await state()).pending.round.order[2],r.choices[0]);await page.locator('#story-reset').click();assert.deepEqual((await state()).pending.round.order,[]);

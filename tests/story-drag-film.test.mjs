@@ -77,6 +77,27 @@ test('film keyframes show one final animal and a ball rotating about its own cen
  for(const [id,frame]of Object.entries(FILM_FRAMES)){const svg=filmFrame(id);assert.ok(svg.includes(`viewBox="${frame.viewBox}"`));assert.ok(svg.includes(`data-film="${frame.film}"`));}
 });
 
+test('frog keeps moving right and lands as the ball rolls on',()=>{
+ const actor=(time,id)=>filmState('frog',time).find(p=>p.id===id);
+ const first=actor(FILM_FRAMES.film_frog_ball.time,'frog-jump');
+ const rollTime=FILM_FRAMES.film_frog_roll.time;
+ assert.ok(first.opacity>.95);
+ assert.ok(first.y+52<actor(FILM_FRAMES.film_frog_ball.time,'ball').y);
+ assert.equal(actor(rollTime,'frog-sit').opacity,1);
+ assert.ok(actor(rollTime,'roll-lines').opacity>.95);
+ assert.ok(Math.abs(actor(rollTime,'frog-sit').y+60-90)<.01);
+ const last=actor(1,'frog-sit');
+ assert.equal(last.y+60,142);
+ assert.ok(last.x+35<actor(1,'ball').x);
+ assert.ok(actor(1,'ball').x>240);
+ let previous=actor(0,'frog-sit').x;
+ for(let frame=1;frame<=300;frame++){
+  const position=actor(frame/300,'frog-sit').x;
+  assert.ok(position>=previous,`The frog moved left in frame ${frame}`);
+  previous=position;
+ }
+});
+
 test('animated actors move between stages while image resources and narrative order remain fixed',()=>{
  for(const kind of ['dog','frog','cat']){
   const times=[0,.18,.45,.73,1],states=times.map(t=>filmState(kind,t));assert.ok(states.some(s=>JSON.stringify(s)!==JSON.stringify(states[0])));

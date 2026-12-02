@@ -1,7 +1,7 @@
 {
   "status": "passed",
-  "version": "16.0.0",
-  "assetVersion": "1577fd98b0b2",
+  "version": "16.0.1",
+  "assetVersion": "0bbea1d9826c",
   "checks": [
     "320x568: full text and four stationary options fit for all six families; images decode, including on/under and exact quantities.",
     "390x844: full text and four stationary options fit for all six families; images decode, including on/under and exact quantities.",

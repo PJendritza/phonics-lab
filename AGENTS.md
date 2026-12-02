@@ -13,6 +13,12 @@ No game engine, moving answer targets, countdowns, speed scoring or lost lives.
 Minimal entrance: profile plus large start/continue. Keep the parent stage map and
 its preview checkbox. See docs/GOALS.md and docs/NEXT-VERSION.md.
 
+v16.0.1 fixes the frog story in Level 36. Its three cards show the airborne
+jump, the ball rolling with motion lines, and the frog sitting in the grass.
+Keep frog and ball moving to the right in the movie. Keep the existing story,
+frame IDs and saved orders. The story-drag-film browser check now observes the
+complete frog movie and checks both poses for backward movement.
+
 v16 adds previous/next exercise arrows within the current round. Keep the
 exercise number separate from earned progress. Skipped slots remain unsolved and
 are revisited before round completion. Keep original slots and partial answers

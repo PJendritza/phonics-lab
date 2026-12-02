@@ -3,9 +3,9 @@
 A small browser-based phonics and early-reading prototype, starting with German.
 Inspired by Kalulu’s staged sound-to-print learning. No installation, account or engine.
 
-**[Start learning](https://patrickjendritza.com/phonics-lab/?v=16.0.0)** · **[Check the sounds](https://patrickjendritza.com/phonics-lab/audio-review.html?v=16.0.0)**
+**[Start learning](https://patrickjendritza.com/phonics-lab/?v=16.0.1)** · **[Check the sounds](https://patrickjendritza.com/phonics-lab/audio-review.html?v=16.0.1)**
 
-[Alphabetic word inventory](https://patrickjendritza.com/phonics-lab/words.html?v=16.0.0) lists actual task vocabulary/forms and level numbers, with search and CSV export. There are 150 current word forms. Short noun phrases include articles; Ballon replaces the ambiguous Becher. Apple-at-tree images show an attached apple.
+[Alphabetic word inventory](https://patrickjendritza.com/phonics-lab/words.html?v=16.0.1) lists actual task vocabulary/forms and level numbers, with search and CSV export. There are 150 current word forms. Short noun phrases include articles; Ballon replaces the ambiguous Becher. Apple-at-tree images show an attached apple.
 
 The first 35 numbered levels have five groups; Level 36 adds a sixth group for mini-stories. Levels 33–35 each have four named finite Etappen (80/105/102 tasks). New everyday words were selected against official German frequent-word and primary-school lists. [Etappen and evidence rules](docs/READING-ETAPPEN.md) · [Vocabulary research](docs/curriculum/USEFUL-WORDS-V13.md). Small directions use an info button; reading speech unlocks only after two errors. [v11 behavior and audio limits](docs/CHILD-GUIDANCE.md). Labels distinguish
 listening/spelling recognition, independent word reading and sentence understanding.

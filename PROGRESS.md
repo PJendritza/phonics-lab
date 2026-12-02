@@ -1,3 +1,34 @@
+# v16.0.1 frog story repair
+
+In Level 36 the first two frog cards previously looked almost identical.
+The final third of the film interpolated the frog's x coordinate from 161 to
+106 while the ball moved right. The sprite padding also left a visible gap at
+the top of the ball. A single forward trajectory now brings the frog onto
+the ball, keeps his feet at the top as the ball starts rolling, and lets him
+come down into grass while the ball rolls on. The stills frame different
+events: the stretched airborne pose, the seated frog with motion lines behind
+the spinning ball, and the frog at rest among two layers of grass.
+
+The existing story sentences, frame keys, audio, illustrations and profile
+format are retained. The corrected stills also appear in reduced-motion mode.
+Compared the old and new artwork rendered at phone card size in Chromium.
+`node --test tests/*.test.mjs` passed 111 tests. The frog regression checks
+three distinct poses, ground contact and 300 non-decreasing x positions.
+`node tests/story-drag-film.cjs` exercises the Level 36 puzzle and observes
+the actual rendered movie from the first to the last caption.
+
+`python3 scripts/audit_audio.py` passed for all 654 active clips.
+`python3 scripts/build.py` validated asset hashes and packaged 705 files under
+14 MB. The packaged browser matrix passed all 16 suites, including the updated
+story-drag-film, story ordering, navigation and the real-media browser check.
+Command: `node tests/<suite>.cjs` for each suite in
+docs/verification/v16-frog-browser-matrix.json. The matrix is bound to the
+tested app hash. Phone-size layout was verified in Chromium.
+
+Publication details follow after HTTPS verification.
+
+---
+
 # v16 exercise navigation and fresh Etappe selection
 
 User approved arrows above the progress bar and a fresh selection from the
