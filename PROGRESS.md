@@ -1,3 +1,55 @@
+# v17 story films and vocabulary in Level 36
+
+Both legacy bread/water/book sequences now have a film. The child reaches for
+each item and uses it in the order given by the sentences. The two stories keep
+their existing IDs, card order and optional narration. The card renderer selects
+the corresponding film still only inside those stories. The same picture IDs in
+other levels still refer to the regular exercise pictures.
+
+Four new stories cover a bird building a nest, a mouse opening a door, a worm
+crawling under a leaf and a hat blown into a puddle. They use 25 additional word
+forms in context, bringing the alphabetic inventory to 175. Four complete
+optional story recordings use the pinned Piper Thorsten High model and existing
+settings (length scale 1.5, added 0.3-second sentence pause). 658 active clips,
+including 76 previous human recordings and 557 optional readings. Atlas j adds
+nine original picture book sprites. Source prompt and checksum are logged in
+docs/illustration-sources.json. The 10 WebP atlases total 2,922,338 bytes.
+
+Level 36 now has 15 stories, with nine short animated rewards. The three
+answer cards use the film's exact scene poses and the same stills are shown in
+reduced motion. Three stories still fill one round. New stories use the existing
+practice selection, so later rounds vary. Curriculum 16 offers the addition to
+completed readers and preserves earned rewards, ordering slots, existing story
+IDs and the local profile storage key. New expressions count as contextual
+exposure in the reading report. Contextual success does not award standalone
+word recognition. Full texts: docs/curriculum/STORIES-V17.txt.
+
+Prepared media with `python3 scripts/prepare_illustrations.py --only j` and
+`/workspace/kalulu-tools/tts/bin/python scripts/prepare_reading_audio.py --utterances-only`.
+The external Python environment uses piper-tts==1.4.2, and the downloaded model
+and config matched scripts/tts-settings.json. Existing recorded audio bytes
+were preserved. `python3 scripts/audit_audio.py` checked all 658 active MP3s.
+`node --test tests/*.test.mjs` passed 113 tests. `python3 scripts/build.py`
+validated assets and made a 712-file package under 14 MB. Visually reviewed all
+six added films' cards at phone card size. Chromium uses a preview at port 8071
+because the previous listener on 8070 returned an empty reply. A temporary copy
+of the browser runners outside Git changes only the preview port. The story
+checks inspect all stories at 320, 390 and 768 pixels, complete the six added
+films and compare their matching poses. Older all-level test fixtures needed
+more rounds to cover 15 stories. The story button test scrolls to the center
+to avoid fractional clipping at the viewport edge.
+
+All 16 Chromium suites passed. Commands: `node tests/<suite>.cjs` for the
+suite list in docs/verification/v17-browser-matrix.json, using the port override
+described above. The finished film suite replays the original dog, frog and cat
+and verifies the two meal and four new films against the matching cards and
+captions. It also checks optional playback of new narration. These are touch
+and viewport browser tests. Testing on a physical phone remains useful.
+
+Publication details follow after HTTPS verification.
+
+---
+
 # v16.0.2 cat and crate story repair
 
 In Level 36 the cat previously faded away by the end of the jump and only

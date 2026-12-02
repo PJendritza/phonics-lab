@@ -1,12 +1,13 @@
 {
   "status": "passed",
-  "version": "16.0.2",
-  "assetVersion": "67172ce6deb8",
+  "version": "17.0.0",
+  "assetVersion": "f55cfffa242e",
   "checks": [
     "Real mouse and CDP touch drags place into any empty numbered box, swap occupied boxes, return to the pool, cancel safely, and enlarge cards. Native taps and keyboard selection still work without synthetic duplicate clicks. The small triangular pool has no column alignment. Null-position orders survive actual confirmed backup and reload.",
     "Only a correct whole story starts a real moving 2D scene. Pause, actual timed end, replay, opt-in narration, skip/continue and solved resume preserve a single reward. A live reduced-motion preference change stops animation and shows three stills.",
     "Frog cards separately depict the leap, rolling ball and landing. The complete rendered movie moves both frog poses and the ball right through all three captions.",
     "The cat remains visible while she lands inside the crate and it tips. All three stills match the poses rendered by the movie player at the same times.",
+    "Both meal stories and all four new stories solve with touch, play through their own captions, and render the same poses as their cards. A new narration plays only when requested.",
     "320x568: triangular pool, actual touch drop, reset and reachable movie controls work without horizontal overflow.",
     "390x844: triangular pool, actual touch drop, reset and reachable movie controls work without horizontal overflow.",
     "768x1024: triangular pool, actual touch drop, reset and reachable movie controls work without horizontal overflow."

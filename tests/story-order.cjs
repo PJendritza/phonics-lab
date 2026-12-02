@@ -42,10 +42,13 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
    await restore(fixture(target));await decode();assert.deepEqual(await page.locator('.story-text p').allTextContents(),S.STORIES[target].sentences);assert.equal(await page.locator('#replay').count(),0);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.ok(await page.locator('.story-text').evaluate(e=>parseFloat(getComputedStyle(e).fontSize)>=20));
    const boxes=await page.locator('[data-story-frame]').evaluateAll(es=>es.map(e=>({w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height})));assert.ok(boxes.every(b=>b.w>=60&&b.h>=60));
-   const pos=await positions();await choose(S.STORIES[target].frames);stablePositions(await positions(),pos);await page.locator('#story-check').scrollIntoViewIfNeeded();assert.ok(await page.locator('#story-check').evaluate(e=>{const r=e.getBoundingClientRect();return r.height>=44&&r.top>=0&&r.bottom<=innerHeight;}));
+   const pos=await positions();await choose(S.STORIES[target].frames);stablePositions(await positions(),pos);const button=await page.locator('#story-check').evaluate(e=>{
+    e.scrollIntoView({block:'center',behavior:'instant'});
+    const r=e.getBoundingClientRect();return {height:r.height,top:r.top,bottom:r.bottom,viewport:innerHeight};
+   });assert.ok(button.height>=44&&button.top>=0&&button.bottom<=button.viewport,JSON.stringify({target,viewport,button}));
    if(viewport.width===390&&['story_book_bed','story_book_snack','story_cat_rest'].includes(target))await page.screenshot({path:`/workspace/kalulu-browser-build/v14-${target}.png`,fullPage:true});
   }
-  checks.push(viewport.width+'x'+viewport.height+': all eleven stories and pictures decode; readable text, stable 60px+ cards, reachable 44px+ controls and no horizontal overflow. Short phones can scroll naturally.');
+  checks.push(viewport.width+'x'+viewport.height+': all fifteen stories and pictures decode; readable text, stable 60px+ cards, reachable 44px+ controls and no horizontal overflow. Short phones can scroll naturally.');
  }
  await page.setViewportSize({width:390,height:844});await restore(fixture('story_book_bed'));await page.route('**/audio/story_order.mp3*',route=>route.abort());await page.locator('#instruction-info').click();await ready();assert.equal(await page.locator('#replay').count(),0);await page.locator('[data-story-frame]').first().click();assert.equal((await state()).pending.round.order.length,1);await page.unroute('**/audio/story_order.mp3*');
  const old=L.freshStore();old.profiles[0].progress.curriculumVersion=13;old.profiles[0].progress.continuation='complete';old.profiles[0].progress.sessions=90;old.profiles[0].progress.seeds=900;
@@ -53,5 +56,5 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  await page.locator('#instruction-info').click();await ready();assert.equal((await spoken()).at(-1),'story_order.mp3');assert.equal((await state()).pending.round.assisted,false);
  checks.push('Optional direction failure does not strand the child. A completed v13 profile starts Level 36 and preserves prior rewards. Info plays only the short instruction, not the story or its answer.');
  assert.deepEqual(errors,[]);const info=await(await page.request.get(base+'BUILD_INFO.json')).json();await browser.close();
- const result={status:'passed',version:D.VERSION,assetVersion:info.assetVersion,stories:11,checks,pageErrors:errors,limits:'Actual Chromium touch/keyboard, real media and backup UI; not a physical-phone or general reading-comprehension validation.'};fs.writeFileSync('docs/verification/v14-stories.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));
+ const result={status:'passed',version:D.VERSION,assetVersion:info.assetVersion,stories:Object.keys(S.STORIES).length,checks,pageErrors:errors,limits:'Actual Chromium touch/keyboard, real media and backup UI; not a physical-phone or general reading-comprehension validation.'};fs.writeFileSync('docs/verification/v14-stories.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));
 })().catch(e=>{console.error(e);process.exit(1);});

@@ -3,9 +3,9 @@
 A small browser-based phonics and early-reading prototype, starting with German.
 Inspired by Kalulu’s staged sound-to-print learning. No installation, account or engine.
 
-**[Start learning](https://patrickjendritza.com/phonics-lab/?v=16.0.2)** · **[Check the sounds](https://patrickjendritza.com/phonics-lab/audio-review.html?v=16.0.2)**
+**[Start learning](https://patrickjendritza.com/phonics-lab/?v=17.0.0)** · **[Check the sounds](https://patrickjendritza.com/phonics-lab/audio-review.html?v=17.0.0)**
 
-[Alphabetic word inventory](https://patrickjendritza.com/phonics-lab/words.html?v=16.0.2) lists actual task vocabulary/forms and level numbers, with search and CSV export. There are 150 current word forms. Short noun phrases include articles; Ballon replaces the ambiguous Becher. Apple-at-tree images show an attached apple.
+[Alphabetic word inventory](https://patrickjendritza.com/phonics-lab/words.html?v=17.0.0) lists actual task vocabulary/forms and level numbers, with search and CSV export. There are 175 current word forms. Short noun phrases include articles; Ballon replaces the ambiguous Becher. Apple-at-tree images show an attached apple.
 
 The first 35 numbered levels have five groups; Level 36 adds a sixth group for mini-stories. Levels 33–35 each have four named finite Etappen (80/105/102 tasks). New everyday words were selected against official German frequent-word and primary-school lists. [Etappen and evidence rules](docs/READING-ETAPPEN.md) · [Vocabulary research](docs/curriculum/USEFUL-WORDS-V13.md). Small directions use an info button; reading speech unlocks only after two errors. [v11 behavior and audio limits](docs/CHILD-GUIDANCE.md). Labels distinguish
 listening/spelling recognition, independent word reading and sentence understanding.
@@ -14,10 +14,10 @@ already-secure words and saves expanding review intervals. A separate **↻ Wied
 button offers due reviews without moving the forward learning cursor backwards.
 [Scheduling rules and limits](docs/SPACED-PRACTICE.md).
 
-**Level 36 – Kleine Geschichten ordnen.** Read three connected sentences, then drag or tap small pictures from a triangular pool into larger numbered boxes. Swap, remove or reset; check the whole sequence. Eleven stories now include a dog finding a hat, a frog on a rolling ball and a cat tipping a crate. These three play a short 2D animation after the correct order, with pause, replay, optional narration and Weiter. Reduced motion shows stills. The original eight stories keep quick automatic advance. Three correctly ordered stories fill a round. Two wrong checks unlock optional reading help; reset preserves mistakes/help. Old profiles, partial orders and rewards remain. [Interaction and animation](docs/STORY-DRAG-ANIMATION.md) · [All eleven texts](docs/curriculum/STORIES-V15.txt).
+**Level 36 – Kleine Geschichten ordnen.** Read three connected sentences, then drag or tap pictures into the three numbered boxes. There are 15 stories, including four about a bird building a nest, a mouse finding a key, a worm hiding under a leaf, and a hat blowing into a puddle. Nine stories play a short film after the correct order. Both stories with the child, bread, water and a book now have films in their respective order. Pause, replay, request narration or go on. Reduced motion shows the same three stills. Three correct stories fill a round. After two wrong checks, optional reading help is available. Reset preserves attempts and help, and saved ordering exercises remain compatible. [Interaction and animation](docs/STORY-DRAG-ANIMATION.md) · [All 15 texts](docs/curriculum/STORIES-V17.txt).
 
 Choose an animal profile and press play. Answers stay still. A correct answer gives
-a brief nonverbal chime/check and a small sparkle, fills the round meter and normally advances automatically. The three animated stories offer an explicit Weiter button.
+a brief nonverbal chime/check and a small sparkle, fills the round meter and normally advances automatically. The animated stories offer an explicit Weiter button.
 Every finished practice round adds a flower. Mistakes give time and replay without taking
 progress away. There are no timers, speed scores or spoken success messages.
 
@@ -37,7 +37,7 @@ Level 15 introduces common sentence words; Level 17 adds short im/am phrases. Co
 [Lesson sequence and limits](docs/READING-CURRICULUM.md).
 
 **76 human recordings**, 24 full-sentence
-instructions and 553 optional full/short sentence/phrase/story readings (including six legacy clips). Piper Thorsten High uses the
+instructions and 557 optional full/short sentence/phrase/story readings (including six legacy clips). Piper Thorsten High uses the
 approved length_scale 1.5 and added 0.3-second sentence pause; human words are not
 synthesised. After two errors, brief one-choice teaching restores the original
 choices without extra rewards. Independent accuracy adjusts two/three/four choices.

@@ -128,6 +128,46 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  assert.deepEqual(catMovieStills,catStills);
  checks.push('The cat remains visible while she lands inside the crate and it tips. All three stills match the poses rendered by the movie player at the same times.');
  await page.locator('#film-next').click();await ready();
+ const newFilms=['story_breakfast_book','story_book_snack','story_bird_nest','story_mouse_key','story_hedgehog_worm','story_girl_hat'];
+ const {FILM_FRAMES,storyPicture}=await import('../app/film-data.mjs');
+ const snapshot=svg=>[...svg.querySelectorAll('[data-film-part]')].map(part=>({
+  id:part.dataset.filmPart,transform:part.getAttribute('transform'),opacity:part.getAttribute('opacity'),
+ }));
+ for(const target of newFilms){
+  const story=S.STORIES[target];
+  await restore(fixture(target));
+  const cardPoses=await Promise.all(story.frames.map(frame=>
+   page.locator(`[data-story-frame="${frame}"] .story-film-scene`).evaluate(snapshot)));
+  const times=story.frames.map(frame=>FILM_FRAMES[storyPicture(story,frame)].time);
+  const oldSpoken=await page.evaluate(()=>window.spoken?.length??0);
+  await solve();
+  assert.equal(await page.locator('.film-screen [data-film]').getAttribute('data-film'),story.film);
+  await page.waitForFunction(()=>Number(document.querySelector('.story-film').dataset.progress)>.36);
+  assert.equal(await page.locator('.film-caption').innerText(),story.sentences[1]);
+  await page.waitForFunction(()=>document.querySelector('.story-film').dataset.playing==='false',null,{timeout:12000});
+  assert.equal(await page.locator('.film-caption').innerText(),story.sentences[2]);
+  assert.equal(await page.evaluate(()=>window.spoken?.length??0),oldSpoken);
+  const filmPoses=await page.locator('.film-screen [data-film]').evaluate(async (svg,times)=>{
+   const source=performance.getEntriesByType('resource').find(entry=>entry.name.includes('/film-scenes.mjs')).name;
+   const {paintFilm}=await import(source);
+   const still=svg.cloneNode(true);
+   return times.map(time=>{
+    paintFilm(still,svg.dataset.film,time);
+    return [...still.querySelectorAll('[data-film-part]')].map(part=>({
+     id:part.dataset.filmPart,transform:part.getAttribute('transform'),opacity:part.getAttribute('opacity'),
+    }));
+   });
+  },times);
+  assert.deepEqual(filmPoses,cardPoses);
+  assert.equal((await state()).seeds,1);
+  if(target==='story_bird_nest'){
+   await page.locator('#film-narrate').tap();
+   await page.waitForFunction(id=>window.spoken?.includes(id+'.mp3'),target);
+   assert.equal((await state()).pending.round.assisted,false);
+  }
+  await page.locator('#film-next').tap();await ready();
+ }
+ checks.push('Both meal stories and all four new stories solve with touch, play through their own captions, and render the same poses as their cards. A new narration plays only when requested.');
  for(const viewport of [{width:320,height:568},{width:390,height:844},{width:768,height:1024}]){
   await page.setViewportSize(viewport);await restore(fixture('story_cat_box'));assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   r=(await state()).pending.round;await touchDrag(page.locator(`[data-story-frame="${r.choices[0]}"]`),slot(2));assert.equal((await state()).pending.round.order[2],r.choices[0]);await page.locator('#story-reset').click();assert.deepEqual((await state()).pending.round.order,[]);

@@ -1,7 +1,7 @@
 {
   "status": "passed",
-  "version": "16.0.2",
-  "assetVersion": "67172ce6deb8",
+  "version": "17.0.0",
+  "assetVersion": "f55cfffa242e",
   "checks": [
     "320×568 Chromium touch layout has reachable arrows above the progress bar and no horizontal overflow.",
     "Real touch and keyboard navigation preserve skipped questions, errors, exact choice order, reload and partial story placement.",

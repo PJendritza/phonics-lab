@@ -4579,6 +4579,34 @@
       "peak": 0.67,
       "last50msPeak": 0.0,
       "sha256": "d56ebbee47ab50d99952108096fd4aecfc58068381b4710425744ffe2edf8fb1"
+    },
+    {
+      "id": "story_bird_nest",
+      "seconds": 5.462,
+      "peak": 0.6403,
+      "last50msPeak": 0.0,
+      "sha256": "4b47dbab5254f1521e0759cdc1f2951f7ba36a96d19529065c2679f0d0a81783"
+    },
+    {
+      "id": "story_mouse_key",
+      "seconds": 5.625,
+      "peak": 0.6748,
+      "last50msPeak": 0.0,
+      "sha256": "666c577ab0ee48a61c303a4e935f8bb771cac6a6b4b0f88e1f50da2db3d0fff9"
+    },
+    {
+      "id": "story_hedgehog_worm",
+      "seconds": 5.938,
+      "peak": 0.5899,
+      "last50msPeak": 0.0,
+      "sha256": "1efc0d00d36792fca47c0c626b5a1824990ae8b10c9ed070b1176985a1e7b79d"
+    },
+    {
+      "id": "story_girl_hat",
+      "seconds": 5.787,
+      "peak": 0.6504,
+      "last50msPeak": 0.0,
+      "sha256": "c22957fd2ffead8a44b4c17c0b2113f9acd28e1874245e0c606eba2d8f5142a0"
     }
   ]
 }

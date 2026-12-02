@@ -2,15 +2,21 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as L from '../app/learning.mjs';
 import {STORIES,newStoryRound,dropStoryRound,fullStoryOrder} from '../app/stories.mjs';
-import {FILM_FRAMES} from '../app/film-data.mjs';
+import {FILM_FRAMES,storyPicture} from '../app/film-data.mjs';
 import {filmState,filmMarkup,filmFrame} from '../app/film-scenes.mjs';
 import {ITEMS,stageById} from '../app/data.mjs';
 const NOW=1_794_300_000_000;
 const start=()=>L.startSession(L.freshProgress(),'story_order',()=>.4,NOW);
 
-test('three new film stories are first, use matching static/animated frames, and retain the eight old stories',()=>{
- const ids=Object.keys(STORIES);assert.deepEqual(ids.slice(0,3),['story_dog_hat','story_frog_ball','story_cat_box']);assert.equal(ids.length,11);
- for(const id of ids.slice(0,3)){const story=STORIES[id];assert.ok(story.film);for(const frame of story.frames)assert.equal(FILM_FRAMES[frame].film,story.film);}
+test('three new film stories are first, are followed by four new stories and retain the eight originals',()=>{
+ const ids=Object.keys(STORIES);assert.deepEqual(ids.slice(0,3),['story_dog_hat','story_frog_ball','story_cat_box']);assert.equal(ids.length,15);
+ const animated=Object.values(STORIES).filter(story=>story.film);
+ assert.equal(animated.length,9);
+ for(const story of animated)for(const [i,frame] of story.frames.entries()){
+  const still=FILM_FRAMES[storyPicture(story,frame)];
+  assert.equal(still.film,story.film);
+  assert.equal(Math.min(2,Math.floor(still.time*3)),i);
+ }
  assert.ok(ids.includes('story_book_bed'));assert.equal(STORIES.story_book_bed.film,undefined);
 });
 
@@ -63,6 +69,21 @@ test('v14 story awards/history survive but the three new stories require fresh i
  for(const id of Object.keys(STORIES).slice(3))p.skills['story:'+id]={introduced:true,seen:4,first:4,recent:[1,1,1,1],timeline:[[1,1]]};
  const q=L.validateProgress(p);assert.equal(q.sessions,30);assert.equal(q.seeds,500);assert.equal(q.stages.story_order.completed,6);assert.equal(q.stages.story_order.passed,true);assert.equal(L.stageMastered(q,stageById('story_order')),false);assert.deepEqual(q.skills,p.skills);
  assert.equal(q.continuation,'story_order');assert.equal(L.startSession(q,'story_order',()=>.4,NOW).pending.round.target,'story_dog_hat');
+});
+
+test('older completed readers get the new stories and keep their meal-card placements and rewards',()=>{
+ let p=start(),target='story_breakfast_book';
+ p.pending.round=newStoryRound(target,()=>.4);
+ p=L.placeStoryFrame(p,STORIES[target].frames[2],2);
+ const original=structuredClone(p.pending);
+ p.curriculumVersion=15;p.continuation='complete';
+ p.stages.story_order={passed:true,completed:8,best:1};p.sessions=8;p.seeds=24;
+ const restored=L.validateProgress(p);
+ assert.deepEqual(restored.pending,original);
+ assert.equal(restored.seeds,24);
+ assert.equal(restored.stages.story_order.passed,true);
+ assert.equal(restored.continuation,'story_order');
+ assert.ok(STORIES[target].film);
 });
 
 test('solved movie questions can pause/reload/replay without scoring or advancing twice',()=>{
@@ -134,5 +155,5 @@ test('animated actors move between stages while image resources and narrative or
   for(const parts of states)for(const p of parts)for(const field of ['x','y','w','h','angle','opacity'])assert.ok(Number.isFinite(p[field]));
   assert.equal(filmMarkup(kind).includes('<script'),false);
  }
- assert.equal(stageById('story_order').targets.length,11);
+ assert.equal(stageById('story_order').targets.length,15);
 });

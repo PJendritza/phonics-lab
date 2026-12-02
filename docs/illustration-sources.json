@@ -243,6 +243,25 @@
       ],
       "prompt": "ONE TRANSPARENT sprite atlas, exactly THREE columns by THREE rows of equal square cells, nine isolated complete gouache picture-book illustrations, same warm detailed painted style as reference. No text, labels, borders, or characters from the duck reference. Generous transparent margins in each cell; never cross cell boundaries. All animals friendly and anatomically sensible. Reading order left to right: ROW ONE: (1) a small golden-brown floppy-eared puppy in side profile FACING RIGHT, standing and sniffing the ground, nose low. No collar props or hat. (2) the EXACT SAME puppy in side profile FACING RIGHT, walking with lifted paw, head at mid height, mouth slightly open, nothing in mouth. Leave the mouth unobstructed so a separate hat can be attached later. (3) the EXACT SAME puppy curled asleep in side profile, closed eyes, no pillow or props. ROW TWO: (1) a bright green frog sitting upright in three-quarter view facing right, round friendly eyes, clear folded hind legs, no objects. (2) the EXACT SAME green frog leaping to the right with extended hind legs, whole body visible, no objects. (3) a small orange striped tabby cat in a clear stretched jumping pose in side profile FACING RIGHT, curved tail, all four paws visible, friendly face. ROW THREE: (1) the EXACT SAME orange tabby peeking: ONLY its head, shoulders and two front paws are visible as if looking over the edge of a box, facing viewer, no box drawn, with lower torso naturally concealed. Transparent below paws, a usable peeking sprite. (2) one EMPTY light-brown wooden crate, open at the top, low front wall, three-quarter view with spacious visible interior, no cat or anything inside, whole crate visible. (3) a low oval patch of fresh green grass with several soft blades, on a tiny earthy base, no animals or objects. No shadows crossing cell boundaries. Same dog identity in all three top cells; same frog identity in both frog cells; same cat identity in both cat cells. These sprites will be layered into simple 2D story animations. Everything remains inside its own equal square with transparent margins. The reference image supplies painted STYLE only.",
       "styleReference": "app/images/atlas-g-0788b323d145.webp"
+    },
+    {
+      "id": "j",
+      "file": "exec-731aa505-2a49-4e4a-b0a8-1d9fae317378.png",
+      "sha256": "560d6aaaba9b616ab45b201e1478ac9eece61029942025e2e2c0cd32053fbd31",
+      "columns": 3,
+      "rows": 3,
+      "cells": [
+        "film_vogel",
+        "film_zweige",
+        "film_nest",
+        "film_schluessel",
+        "film_kaese",
+        "film_wurm",
+        "film_blatt",
+        "film_maedchen",
+        "film_muetze"
+      ],
+      "prompt": "Make a square transparent PNG asset atlas for an original German early-reader children's picture book browser project. EXACT 3 columns by 3 rows, perfectly evenly spaced square cells. Pure transparent background including gaps. Each image fits entirely inside the middle 70% of its cell and is centered on that cell, no border / lines / captions / letters / numerals / ground. Style: warm, detailed naturalistic colored pencil and soft watercolor picture book cutout, clear silhouettes readable at tiny size. ROW 1 left to right: (1) small cute brown sparrow with cream belly and prominent eye, facing right, airborne with wings extended, beak slightly open, feet tucked. (2) three clean brown tree twigs with small forks, gathered in a compact bundle, no leaves. (3) an EMPTY brown woven bird's nest, viewed obliquely from above and front, broad opening and low near rim, absolutely no eggs. ROW 2 left to right: (4) a large old-fashioned golden key, horizontally diagonal, recognizable circular bow and teeth, (5) yellow wedge of cheese with round holes, (6) one simple pinkish-red earthworm curving up gently like an S, view from side, no soil. ROW 3 left to right: (7) one broad green leaf seen slightly obliquely from above, stem pointing left, clear veins, (8) happy young girl with dark brown bob hair and mustard yellow sweater, waist-up and wearing no hat, slight three-quarter view facing right, most details in the face and unobstructed top of hair, (9) red knitted winter beanie with small pompom and deep red folded cuff, facing slightly right, isolated. Retain safe TRANSPARENT breathing space between every illustration. Keep every item inside its cell without overlaps."
     }
   ]
 }

@@ -91,6 +91,16 @@
       "height": 1261,
       "bytes": 355342,
       "aiGenerated": true
+    },
+    {
+      "id": "j",
+      "src": "images/atlas-j-247a212b06f3.webp",
+      "sha256": "247a212b06f343dc550661b8160b5187a9ae3ea4ec633a06eac6adad4e7969d9",
+      "sourceSha256": "560d6aaaba9b616ab45b201e1478ac9eece61029942025e2e2c0cd32053fbd31",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 323426,
+      "aiGenerated": true
     }
   ]
 }

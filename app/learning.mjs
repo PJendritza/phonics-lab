@@ -360,7 +360,7 @@ export function validateProgress(p){
   if(result.continuation==='complete')result.continuation='story_order';
   for(const session of [result.pending,...Object.values(result.paused)])if(session?.returnTo==='complete')session.returnTo='story_order';
  }
- if((p.curriculumVersion??6)<15){
+ if((p.curriculumVersion??6)<16){
   // Keep the historical completion award; new targets still need their own
   // independent evidence before the current story course is mastered.
   if(result.continuation==='complete')result.continuation='story_order';

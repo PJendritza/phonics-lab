@@ -1,10 +1,11 @@
 import {filmMarkup,paintFilm} from './film-scenes.mjs';
 import {illustration} from './pictures.mjs';
+import {storyPicture} from './film-data.mjs';
 import {speaker} from './data.mjs';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function storyFilmBody(item,reduced){
  return `<section class="story-film" aria-label="Die gelöste Geschichte als Animation" data-reduced="${reduced}"><p class="subtle">${esc(item.title)}</p>
-  ${reduced?`<div class="film-stills">${item.frames.map((f,i)=>`<figure>${illustration(f)}<figcaption>${esc(item.sentences[i])}</figcaption></figure>`).join('')}</div><p class="subtle">Bildergeschichte ohne Bewegung</p>`:`<div class="film-screen">${filmMarkup(item.film)}</div><p class="film-caption" aria-live="off">${esc(item.sentences[0])}</p>`}
+  ${reduced?`<div class="film-stills">${item.frames.map((f,i)=>`<figure>${illustration(storyPicture(item,f))}<figcaption>${esc(item.sentences[i])}</figcaption></figure>`).join('')}</div><p class="subtle">Bildergeschichte ohne Bewegung</p>`:`<div class="film-screen">${filmMarkup(item.film)}</div><p class="film-caption" aria-live="off">${esc(item.sentences[0])}</p>`}
   <div class="film-controls">${!reduced?'<button class="quiet" id="film-pause" aria-label="Film anhalten">Ⅱ</button><button class="quiet" id="film-replay" aria-label="Film noch einmal abspielen">↻</button>':''}<button class="quiet" id="film-narrate" aria-label="Geschichte zum Film anhören">${speaker}</button><button id="film-next" aria-label="Weiter zur nächsten Geschichte"><span aria-hidden="true">▶</span> Weiter</button></div></section>`;
 }
 export function startStoryFilm(section,item,{duration=8400,autoplay=true}={}){

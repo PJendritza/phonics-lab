@@ -1,7 +1,7 @@
 {
   "status": "passed",
-  "version": "16.0.2",
-  "assetVersion": "67172ce6deb8",
+  "version": "17.0.0",
+  "assetVersion": "f55cfffa242e",
   "checks": [
     "No automatic directions/solution speech. Small 12px hint and 44px info control play only the short direction. Audio help is absent initially and after one error; two wrong answers expose it without autoplay. Exact reload, optional model, guided tap, stable positions and next-question relocking work.",
     "reading_animals: real complete twelve-question Etappe round covers all its current families and both im/am without any solution playback.",

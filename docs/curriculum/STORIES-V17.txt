@@ -1,0 +1,92 @@
+Phonics Lab · Level 36 · Mini-Geschichten (v17)
+Der Text bleibt beim Ordnen sichtbar. Die Nummern der Bildfolge werden in der Übung nicht verraten.
+
+1. Der Hund und der Hut [story_dog_hat] · Film nach richtiger Lösung
+Der Hund findet einen Hut.
+Er trägt ihn zum Baum.
+Dann schläft er mit dem Hut.
+Bildfolge (nur Redaktion): film_dog_find → film_dog_carry → film_dog_sleep
+
+2. Der Frosch auf dem Ball [story_frog_ball] · Film nach richtiger Lösung
+Der Frosch hüpft auf den Ball.
+Der Ball rollt los.
+Der Frosch landet im Gras.
+Bildfolge (nur Redaktion): film_frog_ball → film_frog_roll → film_frog_grass
+
+3. Die Katze und die Kiste [story_cat_box] · Film nach richtiger Lösung
+Die Katze springt in die Kiste.
+Die Kiste kippt um.
+Dann schaut die Katze heraus.
+Bildfolge (nur Redaktion): film_cat_jump → film_cat_tip → film_cat_peek
+
+4. Ein Ei im Nest [story_bird_nest] · Film nach richtiger Lösung
+Der Vogel sammelt Zweige.
+Er baut ein Nest.
+Im Nest liegt ein Ei.
+Bildfolge (nur Redaktion): film_bird_twigs → film_bird_nest → film_bird_egg
+
+5. Die Maus und der Schlüssel [story_mouse_key] · Film nach richtiger Lösung
+Die Maus findet einen Schlüssel.
+Sie öffnet die Tür.
+Hinter der Tür liegt Käse.
+Bildfolge (nur Redaktion): film_mouse_key → film_mouse_door → film_mouse_cheese
+
+6. Der Igel und der Wurm [story_hedgehog_worm] · Film nach richtiger Lösung
+Der Igel sieht einen Wurm.
+Der Wurm kriecht unter ein Blatt.
+Der Igel schnuppert am Blatt.
+Bildfolge (nur Redaktion): film_hedgehog_worm → film_hedgehog_leaf → film_hedgehog_sniff
+
+7. Die Mütze und der Wind [story_girl_hat] · Film nach richtiger Lösung
+Das Mädchen setzt eine Mütze auf.
+Der Wind weht sie weg.
+Die Mütze landet in einer Pfütze.
+Bildfolge (nur Redaktion): film_girl_hat → film_girl_wind → film_girl_puddle
+
+8. Das Buch am Abend [story_book_bed]
+Das Kind hat ein Buch.
+Es liest das Buch.
+Dann schläft es.
+Bildfolge (nur Redaktion): daily_35_kind_hat_buch → daily_35_kind_liest_buch → daily_34_kind_schlaeft
+
+9. Eine kleine Pause [story_breakfast_book] · Film nach richtiger Lösung
+Das Kind isst ein Brot.
+Danach trinkt es Wasser.
+Dann liest es ein Buch.
+Bildfolge (nur Redaktion): daily_35_kind_isst_brot → daily_35_kind_trinkt_wasser → daily_35_kind_liest_buch
+
+10. Eine andere Pause [story_book_snack] · Film nach richtiger Lösung
+Das Kind liest ein Buch.
+Dann trinkt es Wasser.
+Danach isst es ein Brot.
+Bildfolge (nur Redaktion): daily_35_kind_liest_buch → daily_35_kind_trinkt_wasser → daily_35_kind_isst_brot
+
+11. Ein ruhiger Morgen [story_morning]
+Das Kind sitzt da.
+Dann trinkt es Milch.
+Danach liest es ein Buch.
+Bildfolge (nur Redaktion): daily_34_kind_wach → daily_35_kind_trinkt_milch → daily_35_kind_liest_buch
+
+12. Eine Geschichte am Abend [story_evening_book]
+Das Kind liest ein Buch.
+Danach trinkt es Milch.
+Dann schläft es.
+Bildfolge (nur Redaktion): daily_35_kind_liest_buch → daily_35_kind_trinkt_milch → daily_34_kind_schlaeft
+
+13. Noch ein ruhiger Abend [story_evening_milk]
+Das Kind trinkt Milch.
+Dann liest es ein Buch.
+Danach schläft es.
+Bildfolge (nur Redaktion): daily_35_kind_trinkt_milch → daily_35_kind_liest_buch → daily_34_kind_schlaeft
+
+14. Die Katze macht Pause [story_cat_rest]
+Die Katze ist am Haus.
+Dann ist sie auf dem Stuhl.
+Nun schläft sie.
+Bildfolge (nur Redaktion): mix34_katze_am_haus → mix34_katze_auf_stuhl → mix34_action_katze_schlaeft
+
+15. Der Hund unterwegs [story_dog_trip]
+Der Hund ist am Haus.
+Dann ist er im Bus.
+Nun schläft er.
+Bildfolge (nur Redaktion): mix34_hund_am_haus → mix34_hund_im_bus → mix34_action_hund_schlaeft

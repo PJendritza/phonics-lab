@@ -1,6 +1,6 @@
 {
   "version": 11,
-  "url": "http://127.0.0.1:8070/preview/phonics-lab/",
+  "url": "http://127.0.0.1:8071/preview/phonics-lab/",
   "checks": [
     "Minimal one-tap entrance; no next button. Correct response increases persistent goal progress and advances automatically; mistakes preserve time, choice positions and progress. Pausing the feedback timer and resuming cannot duplicate awards. The full fixed round goal earns a flower.",
     "Independent profiles preserve exact pending activities; export downloads and confirmed restore work; invalid restore preserves existing data.",
@@ -2640,9 +2640,25 @@
     {
       "src": "audio/story_cat_box.mp3?v=d56ebbee47ab",
       "duration": 6.205079
+    },
+    {
+      "src": "audio/story_bird_nest.mp3?v=4b47dbab5254",
+      "duration": 5.462041
+    },
+    {
+      "src": "audio/story_mouse_key.mp3?v=666c577ab0ee",
+      "duration": 5.62458
+    },
+    {
+      "src": "audio/story_hedgehog_worm.mp3?v=1efc0d00d367",
+      "duration": 5.93805
+    },
+    {
+      "src": "audio/story_girl_hat.mp3?v=c22957fd2ffe",
+      "duration": 5.78712
     }
   ],
   "status": "passed",
   "pageErrors": [],
-  "appSha256": "67172ce6deb88a045cd8c00f93f48124fa7b913e818ac2cd95ad29c87de90a02"
+  "appSha256": "f55cfffa242e5e2b6e0aa7682e60c5961c98976948990d872be4250de5857f8c"
 }

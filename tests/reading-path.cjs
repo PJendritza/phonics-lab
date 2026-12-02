@@ -51,7 +51,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  await page.locator('#settings').click();await page.screenshot({path:'/workspace/kalulu-browser-build/v13-parent-progress.png',fullPage:true});
  // A real eight-profile backup can exceed the previous one-MB import limit.
  let full=L.freshProgress();
- for(const stage of D.STAGES)for(let n=0;n<8&&!full.stages[stage.id]?.passed;n++){
+ for(const stage of D.STAGES)for(let n=0;n<(stage.mode==='order'?stage.targets.length:8)&&!full.stages[stage.id]?.passed;n++){
   full=L.startSession(full,stage.id,()=>.4);while(full.pending){while(!full.pending.round.solved){full=H.orderedStory(full);const r=full.pending.round;full=L.answer(full,stage.mode==='build'?D.lettersFor(r.target)[r.position].toLowerCase():r.target).progress;}full=L.advance(full,()=>.4).progress;}
  }
  for(const stage of D.STAGES.filter(s=>R.stepsFor(s).length))for(const step of R.stepsFor(stage))for(let n=0;n<8;n++){

@@ -1,3 +1,5 @@
+> v17 adds four animated vocabulary stories and films for both of the existing bread, water and book sequences. There are now 15 stories and nine films. The complete [story list](curriculum/STORIES-V17.txt) and current changes are recorded in [PROGRESS.md](../PROGRESS.md).
+
 # Story dragging and short animation rewards — v15
 
 Level 36 still practices reading and ordering three events, with three correct

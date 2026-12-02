@@ -13,6 +13,15 @@ No game engine, moving answer targets, countdowns, speed scoring or lost lives.
 Minimal entrance: profile plus large start/continue. Keep the parent stage map and
 its preview checkbox. See docs/GOALS.md and docs/NEXT-VERSION.md.
 
+v17 extends Level 36 to 15 stories, nine with films. Both legacy orders of
+bread, water and book now animate the matching actions. Preserve their original
+target and card IDs in saved rounds and use storyPicture only in the story
+views to select matching film stills. All four new stories have three short
+sentences, three exact film stills, and full optional Thorsten narration.
+Curriculum 16 returns completed learners to the expanded Level 36 with their
+old awards intact. Inventory 175 forms, 658 active clips and 101 sprites.
+Use the story-order and story-drag-film browser checks for the updated content.
+
 v16.0.2 fixes the cat story in Level 36. Keep the cat visible during the tip.
 She enters the crate, moves with it around its grounded corner, and peeks
 out once it rests on its side. Cards use the same poses as the animated
