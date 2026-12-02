@@ -1,9 +1,9 @@
-import {sceneDimensions,equivalentScene} from './mixed-reading.mjs?v=1577fd98b0b2';
-import {STAGES,ITEMS,CONTEXTS,BUILD_UNITS,AVATARS,CURRICULUM_VERSION,stageById,skillKey,lettersFor,levelGoal} from './data.mjs?v=1577fd98b0b2';
-import {freshSpacing,selectTarget,recordPractice,practiceGoal,dueReviews,validateSpacing} from './spacing.mjs?v=1577fd98b0b2';
-import {challengeTier,closeChoices,validForms} from './word-choices.mjs?v=1577fd98b0b2';
-import {newStoryRound,storyCorrect,fullStoryOrder,editStoryRound,dropStoryRound,resetStoryRound,validateStoryRound} from './stories.mjs?v=1577fd98b0b2';
-import {stepsFor,stepById,currentStep,allStepsComplete,freshReadingPath,recordReadingEvidence,finishStep,embeddedReview,validateReadingPath,migrateReadingPath,tokens} from './reading-path.mjs?v=1577fd98b0b2';
+import {sceneDimensions,equivalentScene} from './mixed-reading.mjs?v=0bbea1d9826c';
+import {STAGES,ITEMS,CONTEXTS,BUILD_UNITS,AVATARS,CURRICULUM_VERSION,stageById,skillKey,lettersFor,levelGoal} from './data.mjs?v=0bbea1d9826c';
+import {freshSpacing,selectTarget,recordPractice,practiceGoal,dueReviews,validateSpacing} from './spacing.mjs?v=0bbea1d9826c';
+import {challengeTier,closeChoices,validForms} from './word-choices.mjs?v=0bbea1d9826c';
+import {newStoryRound,storyCorrect,fullStoryOrder,editStoryRound,dropStoryRound,resetStoryRound,validateStoryRound} from './stories.mjs?v=0bbea1d9826c';
+import {stepsFor,stepById,currentStep,allStepsComplete,freshReadingPath,recordReadingEvidence,finishStep,embeddedReview,validateReadingPath,migrateReadingPath,tokens} from './reading-path.mjs?v=0bbea1d9826c';
 export const duePractice=(progress,now=Date.now())=>dueReviews(progress,STAGES,now);
 export const STORAGE_KEY='kalulu-de:learners:v3',LEGACY_KEY='kalulu-de:calm:v2';
 const plain=v=>v&&typeof v==='object'&&!Array.isArray(v);
