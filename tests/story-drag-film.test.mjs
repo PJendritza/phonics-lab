@@ -98,6 +98,35 @@ test('frog keeps moving right and lands as the ball rolls on',()=>{
  }
 });
 
+test('the cat stays with the crate during the tip and peeks out once it rests',()=>{
+ const state=time=>{
+  const parts=filmState('cat',time),box=parts.find(p=>p.id==='box');
+  return {
+   box,
+   jumping:box.children.find(p=>p.id==='cat-jump'),
+   watching:box.children.find(p=>p.id==='cat-peek'),
+   marks:parts.find(p=>p.id==='tip-lines'),
+  };
+ };
+ const jump=state(FILM_FRAMES.film_cat_jump.time);
+ const tip=state(FILM_FRAMES.film_cat_tip.time);
+ const end=state(FILM_FRAMES.film_cat_peek.time);
+ assert.ok(jump.box.angle===0);
+ assert.equal(jump.jumping.opacity,1);
+ assert.equal(tip.watching.opacity,1);
+ assert.ok(tip.box.angle < -35 && tip.box.angle > -75);
+ assert.equal(tip.marks.opacity,1);
+ assert.equal(end.box.angle,-90);
+ assert.ok(end.watching.y < tip.watching.y - 12);
+ assert.equal(end.marks.opacity,0);
+ for(let frame=0;frame<=300;frame++){
+  const {box,jumping,watching}=state(frame/300);
+  assert.equal(box.y+box.pivot.y,142);
+  assert.ok(jumping.opacity+watching.opacity>=.999);
+  if(frame>=200)assert.equal(box.angle,-90);
+ }
+});
+
 test('animated actors move between stages while image resources and narrative order remain fixed',()=>{
  for(const kind of ['dog','frog','cat']){
   const times=[0,.18,.45,.73,1],states=times.map(t=>filmState(kind,t));assert.ok(states.some(s=>JSON.stringify(s)!==JSON.stringify(states[0])));

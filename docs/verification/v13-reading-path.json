@@ -1,7 +1,7 @@
 {
   "status": "passed",
-  "version": "16.0.1",
-  "assetVersion": "0bbea1d9826c",
+  "version": "16.0.2",
+  "assetVersion": "67172ce6deb8",
   "checks": [
     "Named 1/4–4/4 Etappen are directly selectable. Same-level switching and reload preserve exact mistakes, cues, choices and goals. Two real twelve-question rounds finish the first Etappe and Continue starts the second.",
     "Parent map shows finite completion and target-word coverage, and the report separates contextual encounters from standalone independent word recognition. Confirmed JSON backup contains Etappen, pattern evidence and word evidence.",

@@ -83,10 +83,51 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  await page.screenshot({path:'/workspace/kalulu-browser-build/v16-frog-landing.png',fullPage:true});
  await page.locator('#film-next').click();await ready();
  checks.push('Frog cards separately depict the leap, rolling ball and landing. The complete rendered movie moves both frog poses and the ball right through all three captions.');
- await restore(fixture('story_cat_box'));await solve();
- await page.waitForFunction(()=>Number(document.querySelector('.story-film').dataset.progress)>.08);
- assert.equal(await page.locator('.story-film-scene').getAttribute('data-film'),'cat');
- await page.locator('#film-pause').click();await page.locator('#film-next').click();await ready();
+ await restore(fixture('story_cat_box'));
+ const catCard=scene=>page.locator(`[data-story-frame="film_cat_${scene}"]`);
+ assert.equal(await opacity(catCard('jump'),'cat-jump'),'1.000');
+ assert.equal(await opacity(catCard('tip'),'cat-peek'),'1.000');
+ assert.equal(await opacity(catCard('tip'),'tip-lines'),'1.000');
+ await page.screenshot({path:'/workspace/kalulu-browser-build/v16-cat-cards.png',fullPage:true});
+ const catStills=await Promise.all(['jump','tip','peek'].map(scene=>catCard(scene).locator('.story-film-scene')
+  .evaluate(svg=>[...svg.querySelectorAll('[data-film-part]')].map(part=>({
+   id:part.dataset.filmPart,transform:part.getAttribute('transform'),opacity:part.getAttribute('opacity'),
+  })))));
+ await page.evaluate(()=>{
+  window.catFrames=[];
+  const observer=new MutationObserver(()=>{
+   const film=document.querySelector('.film-screen [data-film="cat"]');
+   if(!film)return;
+   const box=film.querySelector('[data-film-part="box"]');
+   const jump=box.querySelector('[data-film-part="cat-jump"]');
+   const peek=box.querySelector('[data-film-part="cat-peek"]');
+   window.catFrames.push({t:Number(film.dataset.time),angle:box.transform.baseVal.getItem(1).angle,
+    jump:Number(jump.getAttribute('opacity')),peek:Number(peek.getAttribute('opacity')),
+    caption:document.querySelector('.film-caption').textContent});
+  });
+  observer.observe(document.querySelector('#app'),{attributes:true,subtree:true,attributeFilter:['data-time']});
+ });
+ await solve();
+ await page.waitForFunction(()=>document.querySelector('.story-film').dataset.playing==='false',null,{timeout:12000});
+ const catFrames=await page.evaluate(()=>window.catFrames);
+ assert.deepEqual([...new Set(catFrames.map(frame=>frame.caption))],S.STORIES.story_cat_box.sentences);
+ assert.ok(catFrames.some(frame=>frame.angle < -35 && frame.angle > -75 && frame.peek===1));
+ assert.ok(catFrames.every(frame=>frame.jump+frame.peek>=.999));
+ assert.equal(catFrames.at(-1).angle,-90);
+ await page.screenshot({path:'/workspace/kalulu-browser-build/v16-cat-peek.png',fullPage:true});
+ const catMovieStills=await page.locator('.film-screen [data-film="cat"]').evaluate(async svg=>{
+  const {paintFilm}=await import(performance.getEntriesByType('resource').find(entry=>entry.name.includes('/film-scenes.mjs')).name);
+  const scene=svg.cloneNode(true);
+  return [.218,.53,1].map(time=>{
+   paintFilm(scene,'cat',time);
+   return [...scene.querySelectorAll('[data-film-part]')].map(part=>({
+    id:part.dataset.filmPart,transform:part.getAttribute('transform'),opacity:part.getAttribute('opacity'),
+   }));
+  });
+ });
+ assert.deepEqual(catMovieStills,catStills);
+ checks.push('The cat remains visible while she lands inside the crate and it tips. All three stills match the poses rendered by the movie player at the same times.');
+ await page.locator('#film-next').click();await ready();
  for(const viewport of [{width:320,height:568},{width:390,height:844},{width:768,height:1024}]){
   await page.setViewportSize(viewport);await restore(fixture('story_cat_box'));assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   r=(await state()).pending.round;await touchDrag(page.locator(`[data-story-frame="${r.choices[0]}"]`),slot(2));assert.equal((await state()).pending.round.order[2],r.choices[0]);await page.locator('#story-reset').click();assert.deepEqual((await state()).pending.round.order,[]);

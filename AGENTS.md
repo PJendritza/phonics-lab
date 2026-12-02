@@ -13,6 +13,13 @@ No game engine, moving answer targets, countdowns, speed scoring or lost lives.
 Minimal entrance: profile plus large start/continue. Keep the parent stage map and
 its preview checkbox. See docs/GOALS.md and docs/NEXT-VERSION.md.
 
+v16.0.2 fixes the cat story in Level 36. Keep the cat visible during the tip.
+She enters the crate, moves with it around its grounded corner, and peeks
+out once it rests on its side. Cards use the same poses as the animated
+scene. Keep the story and card IDs so saved ordering exercises still open.
+The story-drag-film browser suite checks the whole cat movie and compares
+the three rendered poses with the corresponding ordering cards.
+
 v16.0.1 fixes the frog story in Level 36. Its three cards show the airborne
 jump, the ball rolling with motion lines, and the frog sitting in the grass.
 Keep frog and ball moving to the right in the movie. Keep the existing story,

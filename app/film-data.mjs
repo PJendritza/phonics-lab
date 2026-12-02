@@ -6,7 +6,7 @@ export const FILM_FRAMES={
  film_frog_ball:{film:'frog',time:.215,viewBox:'36 25 86 118',text:'Der Frosch hüpft auf den Ball.'},
  film_frog_roll:{film:'frog',time:.585,viewBox:'76 37 107 109',text:'Der Ball rollt los.'},
  film_frog_grass:{film:'frog',time:1,viewBox:'143 89 80 66',text:'Der Frosch landet im Gras.'},
- film_cat_jump:{film:'cat',time:.23,viewBox:'80 16 155 141',text:'Die Katze springt in die Kiste.'},
- film_cat_tip:{film:'cat',time:.54,viewBox:'75 42 160 116',text:'Die Kiste kippt um.'},
- film_cat_peek:{film:'cat',time:1,viewBox:'75 42 160 116',text:'Die Katze schaut heraus.'},
+ film_cat_jump:{film:'cat',time:.218,viewBox:'87 27 144 121',text:'Die Katze springt in die Kiste.'},
+ film_cat_tip:{film:'cat',time:.53,viewBox:'70 37 145 111',text:'Die Kiste kippt um.'},
+ film_cat_peek:{film:'cat',time:1,viewBox:'55 43 90 107',text:'Die Katze schaut heraus.'},
 };

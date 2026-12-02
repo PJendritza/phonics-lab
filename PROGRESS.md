@@ -1,3 +1,36 @@
+# v16.0.2 cat and crate story repair
+
+In Level 36 the cat previously faded away by the end of the jump and only
+reappeared after the crate had tipped. The old crate swung about a point in
+the atlas padding and looked as if it floated. The revised animation shows
+the cat land inside the crate. Her head stays visible behind its front rim
+while the crate tips around its grounded corner. The crate rests on its side
+before the cat leans farther out. Behind the crate, two curved marks make the
+motion distinct on the middle card.
+
+The same three poses appear on the ordering cards, in the film, and in
+reduced-motion mode. The jump card shows the open crate below the airborne cat;
+the tip card shows the tilted crate and its occupant; the last card focuses
+on the cat peeking from the crate at rest. The existing atlas, sentences,
+audio, frame keys and saved orders are retained. The renderer draws the crate
+front as a clipped layer so it hides the cat's lower body at the correct depth.
+
+`node --test tests/*.test.mjs` passed 112 tests. The cat regression covers
+visible poses across the jump, tip and peek, and the corner stays grounded.
+`python3 scripts/build.py` checked asset hashes and packaged the app. Compared
+the actual rendered cards and film frames at phone size in Chromium.
+
+`python3 scripts/audit_audio.py` passed for all 654 active clips. The packaged
+browser matrix passed all 16 suites, run as `node tests/<suite>.cjs` for the
+suite list in docs/verification/v16-cat-browser-matrix.json. The story film
+suite solves both revised puzzles, observes the full movies and compares all
+three cat card poses with the corresponding scene states painted by the movie
+player. These are Chromium checks, including touch and phone-sized layouts.
+
+Publication details follow after HTTPS verification.
+
+---
+
 # v16.0.1 frog story repair
 
 In Level 36 the first two frog cards previously looked almost identical.
