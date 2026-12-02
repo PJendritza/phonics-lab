@@ -27,7 +27,15 @@ suite solves both revised puzzles, observes the full movies and compares all
 three cat card poses with the corresponding scene states painted by the movie
 player. These are Chromium checks, including touch and phone-sized layouts.
 
-Publication details follow after HTTPS verification.
+Published on 2026-12-02 at https://patrickjendritza.com/phonics-lab/?v=16.0.2 .
+Source commit adaca5c1018ec6735013fefb860dc78f7fe0043f on main and fix-cat-story.
+Deployment commit 21e3ea3d5ed753284529ec44aa58d997754bf154 on gh-pages.
+Ran a clean build and `python3 scripts/publish.py --checkout
+/workspace/kalulu-browser-build/publish-v16-cat`. After propagation,
+`python3 scripts/verify_live.py` confirmed all 705 HTTPS files and 13,190,917
+bytes match the tested build. Evidence: docs/verification/2026-10-18/live.json.
+The practical next check is sorting the cat cards on a physical phone.
+This documentation-only commit leaves the deployed app unchanged.
 
 ---
 
