@@ -1,7 +1,7 @@
 // Finite presentation units over stable tasks. Completion rewards practice;
 // contextual exposure never becomes an independently recognised word.
-import {SCENE_ITEMS, NOUNS} from './mixed-reading.mjs?v=0bbea1d9826c';
-import {STORIES} from './stories.mjs?v=0bbea1d9826c';
+import {SCENE_ITEMS, NOUNS} from './mixed-reading.mjs?v=67172ce6deb8';
+import {STORIES} from './stories.mjs?v=67172ce6deb8';
 
 const bank = pack => Object.keys(SCENE_ITEMS).filter(t => SCENE_ITEMS[t].pack === pack);
 const subjects = (pack, names) => bank(pack).filter(t => {

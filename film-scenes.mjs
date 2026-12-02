@@ -1,5 +1,5 @@
-import {sprite} from './picture-sprites.mjs?v=0bbea1d9826c';
-import {FILM_FRAMES} from './film-data.mjs?v=0bbea1d9826c';
+import {sprite} from './picture-sprites.mjs?v=67172ce6deb8';
+import {FILM_FRAMES} from './film-data.mjs?v=67172ce6deb8';
 const clamp=v=>Math.max(0,Math.min(1,v));
 const smooth=v=>{v=clamp(v);return v*v*(3-2*v);};
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -13,15 +13,7 @@ export function filmState(kind,time){
   return [part('tree','baum',83,135,155,6),part('sniff','film_hund_sucht',99,75,lerp(14,52,smooth(a)),75,1-smooth((t-.29)/.05)),part('walk','film_hund_laeuft',99,75,walkX,70+Math.sin(b*24)*1.3,smooth((t-.29)/.05)*(1-fade)),part('sleep','film_hund_schlaeft',83,59,131,93,fade),part('hat','hut',38,30,hatX,hatY,1,t<2/3?-13*pickup:0)];
  }
  if(kind==='frog')return frogState(t);
- if(kind==='cat'){
-  const angle=t<1/3?0:-55*smooth(b);
-  const jumpX=lerp(13,149,smooth(a)),jumpY=lerp(103,78,a)-Math.sin(a*Math.PI)*63;
-  const jumpOpacity=1-smooth((a-.82)/.18);
-  const peek=part('cat-peek','film_katze_schaut',55,51,156,lerp(105,61,smooth(c)),smooth(c*2),angle);
-  peek.pivot={x:139-peek.x,y:151-peek.y};
-  const box=part('box','film_kiste',87,66,139,85,1,angle);box.pivot={x:0,y:66};
-  return [box,part('cat-jump','film_katze_springt',91,64,jumpX,jumpY,jumpOpacity),peek];
- }
+ if(kind==='cat')return catState(t);
  throw Error('Unknown animated story.');
 }
 function frogState(t){
@@ -55,17 +47,56 @@ function frogState(t){
   part('grass-front','film_wiese',66,41,151,117),
  ];
 }
-const partArt=p=>p.id==='roll-lines'
- ?'<path d="M7 3h23M1 12h26M10 21h20" fill="none" stroke="#925135" stroke-width="3.2" stroke-linecap="round"/>'
- :sprite(p.art,0,0,p.w,p.h);
+function catState(t){
+ const jump=clamp(t/.32);
+ const settled=smooth((jump-.78)/.22);
+ const tip=smooth((t-.36)/.3);
+ const peek=smooth((t-2/3)/.23);
+ const angle=-90*tip;
+ // The pivot lies on the visible front-left corner of the crate. The cat
+ // shares the crate's transform, and the foreground rim hides her lower body.
+ const box=part('box','film_kiste',100,100,132,65,1,angle);
+ box.pivot={x:2.5,y:77};
+ const jumping=part('cat-jump','film_katze_springt',77,77,
+  lerp(-113,6,smooth(jump)),lerp(19,12,jump)-Math.sin(jump*Math.PI)*63,1-settled);
+ const watching=part('cat-peek','film_katze_schaut',65,65,
+  lerp(14,8,Math.sin(tip*Math.PI/2)*(1-peek)),lerp(7,-14,peek)-3*Math.sin(tip*Math.PI),
+  settled,32*peek);
+ watching.pivot={x:33,y:48};
+ // Repeat only the front boards of the same sprite to occlude the cat.
+ const rim=part('box-rim','film_kiste',100,100,0,0);
+ rim.clip='polygon(0 39%,12% 39%,12% 49%,68% 49%,68% 41%,77% 41%,91% 22%,100% 22%,100% 100%,0 100%)';
+ box.children=[jumping,watching,rim];
+ const swingLines=smooth((t-.38)/.08)*(1-smooth((t-.59)/.07));
+ const marks=part('tip-lines',null,33,26,lerp(211,153,tip),lerp(75,53,tip),swingLines);
+ return [marks,box];
+}
+function partArt(p){
+ if(p.id==='roll-lines')return '<path d="M7 3h23M1 12h26M10 21h20" fill="none" stroke="#925135" stroke-width="3.2" stroke-linecap="round"/>';
+ if(p.id==='tip-lines')return '<path d="M3 19Q15 16 22 5M12 25Q24 22 30 12" fill="none" stroke="#925135" stroke-width="3.2" stroke-linecap="round"/>';
+ return sprite(p.art,0,0,p.w,p.h);
+}
 const transform=p=>`translate(${p.x.toFixed(2)} ${p.y.toFixed(2)}) rotate(${p.angle.toFixed(2)} ${p.pivot?.x??p.w/2} ${p.pivot?.y??p.h})`;
+function filmPart(p){
+ const art=partArt(p);
+ const layer=p.clip
+  ?`<svg width="${p.w}" height="${p.h}" viewBox="0 0 ${p.w} ${p.h}" style="clip-path:${p.clip} view-box">${art}</svg>`
+  :art;
+ return `<g data-film-part="${p.id}" transform="${transform(p)}" opacity="${p.opacity.toFixed(3)}">${layer}${p.children?.map(filmPart).join('')??''}</g>`;
+}
 export function filmMarkup(kind,time=0){
- return `<svg class="story-film-scene" viewBox="0 0 240 160" aria-hidden="true" focusable="false" data-film="${kind}"><ellipse cx="121" cy="146" rx="110" ry="8" fill="#e5ebdd"/>${filmState(kind,time).map(p=>`<g data-film-part="${p.id}" transform="${transform(p)}" opacity="${p.opacity.toFixed(3)}">${partArt(p)}</g>`).join('')}</svg>`;
+ return `<svg class="story-film-scene" viewBox="0 0 240 160" aria-hidden="true" focusable="false" data-film="${kind}"><ellipse cx="121" cy="146" rx="110" ry="8" fill="#e5ebdd"/>${filmState(kind,time).map(filmPart).join('')}</svg>`;
+}
+function paintParts(svg,parts){
+ for(const p of parts){
+  const node=svg.querySelector(`[data-film-part="${p.id}"]`);
+  node.setAttribute('transform',transform(p));
+  node.setAttribute('opacity',p.opacity.toFixed(3));
+  if(p.children)paintParts(svg,p.children);
+ }
 }
 export function paintFilm(svg,kind,time){
- for(const p of filmState(kind,time)){
-  const node=svg.querySelector(`[data-film-part="${p.id}"]`);node.setAttribute('transform',transform(p));node.setAttribute('opacity',p.opacity.toFixed(3));
- }
+ paintParts(svg,filmState(kind,time));
  svg.dataset.time=time.toFixed(3);
 }
 export function filmFrame(id){const frame=FILM_FRAMES[id];return filmMarkup(frame.film,frame.time).replace('viewBox="0 0 240 160"',`viewBox="${frame.viewBox}"`);}

@@ -1,14 +1,14 @@
-import {TASK_GUIDES} from './task-guides.mjs?v=0bbea1d9826c';
-import {STAGES,ITEMS,AVATARS,stageById,stageNumber,skillKey,label,lettersFor,CONTEXTS,choiceFeedback,speaker} from './data.mjs?v=0bbea1d9826c';
-import {illustration} from './pictures.mjs?v=0bbea1d9826c';
-import {CHAPTERS} from './level-catalog.mjs?v=0bbea1d9826c';
-import {stepsFor,currentStep,stepById,stepStats} from './reading-path.mjs?v=0bbea1d9826c';
-import {etappeMap,readingReport} from './reading-path-view.mjs?v=0bbea1d9826c';
-import {storyBody} from './story-view.mjs?v=0bbea1d9826c';
-import {bindStoryDrag} from './story-drag.mjs?v=0bbea1d9826c';
-import {storyFilmBody,startStoryFilm} from './story-film.mjs?v=0bbea1d9826c';
-import {readStored,saveStored,activeProfile,createProfile,validateStore,freshProgress,startSession,answer,advance,recommended,availableThrough,mastered,stageMastered,levelProgress,showHelp,resumePractice,useReadingHelp,readingAudioAvailable,duePractice,startReview,arrangeStory,placeStoryFrame,resetStory,navigateExercise,canNavigateExercise,exerciseReplay,freshExercises} from './learning.mjs?v=0bbea1d9826c';
-import {playAudio,stopAudio,playSuccess,stopFeedback} from './audio.mjs?v=0bbea1d9826c';
+import {TASK_GUIDES} from './task-guides.mjs?v=67172ce6deb8';
+import {STAGES,ITEMS,AVATARS,stageById,stageNumber,skillKey,label,lettersFor,CONTEXTS,choiceFeedback,speaker} from './data.mjs?v=67172ce6deb8';
+import {illustration} from './pictures.mjs?v=67172ce6deb8';
+import {CHAPTERS} from './level-catalog.mjs?v=67172ce6deb8';
+import {stepsFor,currentStep,stepById,stepStats} from './reading-path.mjs?v=67172ce6deb8';
+import {etappeMap,readingReport} from './reading-path-view.mjs?v=67172ce6deb8';
+import {storyBody} from './story-view.mjs?v=67172ce6deb8';
+import {bindStoryDrag} from './story-drag.mjs?v=67172ce6deb8';
+import {storyFilmBody,startStoryFilm} from './story-film.mjs?v=67172ce6deb8';
+import {readStored,saveStored,activeProfile,createProfile,validateStore,freshProgress,startSession,answer,advance,recommended,availableThrough,mastered,stageMastered,levelProgress,showHelp,resumePractice,useReadingHelp,readingAudioAvailable,duePractice,startReview,arrangeStory,placeStoryFrame,resetStory,navigateExercise,canNavigateExercise,exerciseReplay,freshExercises} from './learning.mjs?v=67172ce6deb8';
+import {playAudio,stopAudio,playSuccess,stopFeedback} from './audio.mjs?v=67172ce6deb8';
 const root=document.querySelector('#app');let storage;try{storage=window.localStorage;}catch{}
 let {store,warning}=readStored(storage),heard=false,previewAll=false,pendingImport=null;
 let transition=null,viewToken=0,keyboardMode=false;

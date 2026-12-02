@@ -1,7 +1,7 @@
-import {ITEMS,speaker} from './data.mjs?v=0bbea1d9826c';
-import {illustration} from './pictures.mjs?v=0bbea1d9826c';
-import {FILM_FRAMES} from './film-data.mjs?v=0bbea1d9826c';
-import {fullStoryOrder} from './stories.mjs?v=0bbea1d9826c';
+import {ITEMS,speaker} from './data.mjs?v=67172ce6deb8';
+import {illustration} from './pictures.mjs?v=67172ce6deb8';
+import {FILM_FRAMES} from './film-data.mjs?v=67172ce6deb8';
+import {fullStoryOrder} from './stories.mjs?v=67172ce6deb8';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function storyBody(round,item,audioHelp){
  const full=fullStoryOrder(round),label=frame=>FILM_FRAMES[frame]?.text??ITEMS[frame].text;

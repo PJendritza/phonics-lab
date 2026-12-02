@@ -1,7 +1,7 @@
-import {READING_ITEMS,READING_STAGES,SENTENCES,PHRASES} from './reading-data.mjs?v=0bbea1d9826c';
-import {describeLevel} from './level-catalog.mjs?v=0bbea1d9826c';
-import {FORMS} from './word-choices.mjs?v=0bbea1d9826c';
-export const VERSION='16.0.1';
+import {READING_ITEMS,READING_STAGES,SENTENCES,PHRASES} from './reading-data.mjs?v=67172ce6deb8';
+import {describeLevel} from './level-catalog.mjs?v=67172ce6deb8';
+import {FORMS} from './word-choices.mjs?v=67172ce6deb8';
+export const VERSION='16.0.2';
 export const CURRICULUM_VERSION=15;
 export const AVATARS=['🦊','🐼','🐸','🐨','🐱','🐰','🦁','🐻'];
 export const ITEMS={

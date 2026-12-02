@@ -1,6 +1,6 @@
-import {filmMarkup,paintFilm} from './film-scenes.mjs?v=0bbea1d9826c';
-import {illustration} from './pictures.mjs?v=0bbea1d9826c';
-import {speaker} from './data.mjs?v=0bbea1d9826c';
+import {filmMarkup,paintFilm} from './film-scenes.mjs?v=67172ce6deb8';
+import {illustration} from './pictures.mjs?v=67172ce6deb8';
+import {speaker} from './data.mjs?v=67172ce6deb8';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function storyFilmBody(item,reduced){
  return `<section class="story-film" aria-label="Die gelöste Geschichte als Animation" data-reduced="${reduced}"><p class="subtle">${esc(item.title)}</p>

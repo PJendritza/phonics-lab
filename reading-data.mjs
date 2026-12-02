@@ -1,5 +1,5 @@
-import {SCENE_ITEMS} from './mixed-reading.mjs?v=0bbea1d9826c';
-import {STORIES,STORY_VOCABULARY} from './stories.mjs?v=0bbea1d9826c';
+import {SCENE_ITEMS} from './mixed-reading.mjs?v=67172ce6deb8';
+import {STORIES,STORY_VOCABULARY} from './stories.mjs?v=67172ce6deb8';
 // Curated German vocabulary. Whole-word recordings remain separate from spelling
 // support: written syllables are never spliced into synthetic spoken words.
 export const WORDS=[
